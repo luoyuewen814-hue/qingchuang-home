@@ -1,0 +1,599 @@
+------ @msgpack-msgpack.txt ------
+Copyright 2019 The MessagePack Community.
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+------ atelier.txt ------
+Atelier 3D furniture credits — Poly Haven CC0 assets
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Geometry and texture maps from Poly Haven artists under CC0 1.0 Universal.
+Delivery versions use a floor-centered pivot, web texture encoding, optimized geometry and embedded PBR maps.
+For selected vegetation and fabrics the original artist-provided opacity maps have been packed with the base color.
+Potted plants combine one foliage variation with a clay planter and a procedurally modeled soil surface.
+Planter included in pachira_aquatica_01.glb, fern_02.glb, anthurium_botany_01.glb · Amal Kumar · https://polyhaven.com/a/planter_pot_clay
+
+Sofa_01.glb · Kirill Sannikov · https://polyhaven.com/a/Sofa_01
+sofa_02.glb · Kirill Sannikov · https://polyhaven.com/a/sofa_02
+sofa_03.glb · Fran Calvente · https://polyhaven.com/a/sofa_03
+modern_arm_chair_01.glb · Vibrant Nordic · https://polyhaven.com/a/modern_arm_chair_01
+mid_century_lounge_chair.glb · Kuutti Siitonen · https://polyhaven.com/a/mid_century_lounge_chair
+modern_coffee_table_01.glb · Amin · https://polyhaven.com/a/modern_coffee_table_01
+coffee_table_round_01.glb · Ulan Cabanilla · https://polyhaven.com/a/coffee_table_round_01
+modern_wooden_cabinet.glb · Patrik Pangerl · https://polyhaven.com/a/modern_wooden_cabinet
+potted_plant_01.glb · Rico Cilliers · https://polyhaven.com/a/potted_plant_01
+potted_plant_02.glb · Rico Cilliers · https://polyhaven.com/a/potted_plant_02
+potted_plant_04.glb · James Ray Cock · https://polyhaven.com/a/potted_plant_04
+chinese_sofa.glb · Kirill Sannikov · https://polyhaven.com/a/chinese_sofa
+chinese_armchair.glb · Kirill Sannikov · https://polyhaven.com/a/chinese_armchair
+chinese_tea_table.glb · Kirill Sannikov · https://polyhaven.com/a/chinese_tea_table
+chinese_cabinet.glb · Kirill Sannikov · https://polyhaven.com/a/chinese_cabinet
+calathea_orbifolia_01.glb · Rob Tuytel, Rico Cilliers · https://polyhaven.com/a/calathea_orbifolia_01
+ArmChair_01.glb · Kirill Sannikov · https://polyhaven.com/a/ArmChair_01
+ClassicConsole_01.glb · Kirill Sannikov · https://polyhaven.com/a/ClassicConsole_01
+ClassicNightstand_01.glb · Kirill Sannikov · https://polyhaven.com/a/ClassicNightstand_01
+dining_chair_02.glb · James Ray Cock · https://polyhaven.com/a/dining_chair_02
+dining_table.glb · Aron Łyczek · https://polyhaven.com/a/dining_table
+drawer_cabinet.glb · Ulan Cabanilla · https://polyhaven.com/a/drawer_cabinet
+GothicBed_01.glb · Kirill Sannikov · https://polyhaven.com/a/GothicBed_01
+vintage_day_bed.glb · Aron Łyczek · https://polyhaven.com/a/vintage_day_bed
+modern_ceiling_lamp_01.glb · James Ray Cock · https://polyhaven.com/a/modern_ceiling_lamp_01
+modern_coffee_table_02.glb · Amin · https://polyhaven.com/a/modern_coffee_table_02
+book_encyclopedia_set_01.glb · John Malcolm · https://polyhaven.com/a/book_encyclopedia_set_01
+tea_set_01.glb · James Ray Cock, Rico Cilliers, Jurita Burger · https://polyhaven.com/a/tea_set_01
+antique_ceramic_vase_01.glb · James Ray Cock · https://polyhaven.com/a/antique_ceramic_vase_01
+ceramic_vase_01.glb · James Ray Cock · https://polyhaven.com/a/ceramic_vase_01
+vintage_oil_lamp.glb · Monsta3D · https://polyhaven.com/a/vintage_oil_lamp
+side_table_01.glb · James Ray Cock · https://polyhaven.com/a/side_table_01
+wooden_display_shelves_01.glb · James Ray Cock · https://polyhaven.com/a/wooden_display_shelves_01
+outdoor_table_chair_set_01.glb · James Ray Cock · https://polyhaven.com/a/outdoor_table_chair_set_01
+chinese_console_table.glb · Kirill Sannikov · https://polyhaven.com/a/chinese_console_table
+round_wooden_table_01.glb · Ulan Cabanilla · https://polyhaven.com/a/round_wooden_table_01
+bar_chair_round_01.glb · Dairon Sanchez · https://polyhaven.com/a/bar_chair_round_01
+wooden_candlestick.glb · Josh Dean · https://polyhaven.com/a/wooden_candlestick
+throw_pillows_01.glb · Serhii Khromov · https://polyhaven.com/a/throw_pillows_01
+GreenChair_01.glb · Kirill Sannikov · https://polyhaven.com/a/GreenChair_01
+electric_stove.glb · Kuutti Siitonen · https://polyhaven.com/a/electric_stove
+vintage_electric_kettle.glb · SV Garip · https://polyhaven.com/a/vintage_electric_kettle
+vintage_microwave.glb · Adam Nekola · https://polyhaven.com/a/vintage_microwave
+wooden_cutting_board.glb · Kuutti Siitonen · https://polyhaven.com/a/wooden_cutting_board
+Chandelier_02.glb · Kirill Sannikov · https://polyhaven.com/a/Chandelier_02
+chinese_chandelier.glb · Kirill Sannikov · https://polyhaven.com/a/chinese_chandelier
+lantern_chandelier_01.glb · Kirill Sannikov · https://polyhaven.com/a/lantern_chandelier_01
+wicker_basket_01.glb · Kuutti Siitonen · https://polyhaven.com/a/wicker_basket_01
+wicker_basket_02.glb · Kuutti Siitonen · https://polyhaven.com/a/wicker_basket_02
+alarm_clock_01.glb · Yann Kervran, James Ray Cock · https://polyhaven.com/a/alarm_clock_01
+wall_clock.glb · PierreB3D · https://polyhaven.com/a/wall_clock
+mantel_clock_01.glb · Yann Kervran, Rico Cilliers · https://polyhaven.com/a/mantel_clock_01
+bronze_whale_statue.glb · Tina · https://polyhaven.com/a/bronze_whale_statue
+marble_bust_01.glb · Rico Cilliers · https://polyhaven.com/a/marble_bust_01
+horse_statue_01.glb · Rico Cilliers · https://polyhaven.com/a/horse_statue_01
+chinese_screen_panels.glb · Kirill Sannikov · https://polyhaven.com/a/chinese_screen_panels
+pachira_aquatica_01.glb · Rob Tuytel, Rico Cilliers · https://polyhaven.com/a/pachira_aquatica_01
+fern_02.glb · Rob Tuytel, Rico Cilliers · https://polyhaven.com/a/fern_02
+anthurium_botany_01.glb · Rob Tuytel, Rico Cilliers · https://polyhaven.com/a/anthurium_botany_01
+fancy_picture_frame_01.glb · Rob Tuytel, Rico Cilliers · https://polyhaven.com/a/fancy_picture_frame_01
+fancy_picture_frame_02.glb · Rob Tuytel, Rico Cilliers · https://polyhaven.com/a/fancy_picture_frame_02
+chinese_commode.glb · Kirill Sannikov · https://polyhaven.com/a/chinese_commode
+pot_enamel_01.glb · Kuutti Siitonen · https://polyhaven.com/a/pot_enamel_01
+brass_pan_01.glb · Rico Cilliers · https://polyhaven.com/a/brass_pan_01
+brass_pot_01.glb · Rico Cilliers · https://polyhaven.com/a/brass_pot_01
+food_apple_01.glb · Oliver Harries · https://polyhaven.com/a/food_apple_01
+food_lime_01.glb · Oliver Harries · https://polyhaven.com/a/food_lime_01
+food_avocado_01.glb · Oliver Harries · https://polyhaven.com/a/food_avocado_01
+wooden_spoon.glb · Ronnie Barter · https://polyhaven.com/a/wooden_spoon
+carrot_cake.glb · Greg Zaal, James Ray Cock · https://polyhaven.com/a/carrot_cake
+wooden_bowl_01.glb · Oliver Harries · https://polyhaven.com/a/wooden_bowl_01
+binder_notebook.glb · DaDrood · https://polyhaven.com/a/binder_notebook
+standing_picture_frame_01.glb · James Ray Cock · https://polyhaven.com/a/standing_picture_frame_01
+standing_picture_frame_02.glb · James Ray Cock · https://polyhaven.com/a/standing_picture_frame_02
+brass_candleholders.glb · Tina · https://polyhaven.com/a/brass_candleholders
+ceramic_pot.glb · Aron Łyczek · https://polyhaven.com/a/ceramic_pot
+carved_wooden_plate.glb · Jan Martens · https://polyhaven.com/a/carved_wooden_plate
+concrete_cat_statue.glb · Rico Cilliers, Riley Queen · https://polyhaven.com/a/concrete_cat_statue
+ceramic_vase_02.glb · James Ray Cock · https://polyhaven.com/a/ceramic_vase_02
+ceramic_vase_03.glb · James Ray Cock · https://polyhaven.com/a/ceramic_vase_03
+hanging_picture_frame_01.glb · James Ray Cock · https://polyhaven.com/a/hanging_picture_frame_01
+hanging_picture_frame_02.glb · James Ray Cock · https://polyhaven.com/a/hanging_picture_frame_02
+hanging_picture_frame_03.glb · James Ray Cock · https://polyhaven.com/a/hanging_picture_frame_03
+chinese_stool.glb · Kirill Sannikov · https://polyhaven.com/a/chinese_stool
+wooden_stool_01.glb · Kuutti Siitonen · https://polyhaven.com/a/wooden_stool_01
+Rockingchair_01.glb · Jorge Camacho · https://polyhaven.com/a/Rockingchair_01
+gamepad.glb · Josh Dean · https://polyhaven.com/a/gamepad
+barrel_stove.glb · MP · https://polyhaven.com/a/barrel_stove
+
+meshoptimizer 0.22 — runtime decoder bundled in Three.js
+https://github.com/zeux/meshoptimizer/tree/v0.22
+MIT License
+
+Copyright (c) 2016-2024 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+------ avatar.txt ------
+人物模型 · Avatars
+
+The head and hand coordinates and indices in assets/avatar/form.js and
+assets/avatar/distant.js are adapted from MakeHuman
+Community's MPFB 2 core assets, CC0 1.0 Universal. Technical adjustments include
+extracting just the head and hand, blending young adult morphs, localizing joint
+coordinates, storing two base forms with compact indexed topology and reducing
+triangle counts at a distance. Portraits were rendered from the resulting models.
+
+Source: https://github.com/makehumancommunity/mpfb2/tree/232321450cb8f1090efb30dd70465c6749dc94d6/src/mpfb/data
+Core license: https://www.makehumancommunity.org/about/license.html
+CC0 terms: https://creativecommons.org/publicdomain/zero/1.0/
+
+Assets included in the derivation:
+  3dobjs/base.obj (hm08)
+  targets/macrodetails/{asian,caucasian}-{female,male}-young.target.gz
+  targets/head/{head-oval,head-square,head-fat-decr}.target.gz
+  targets/nose/nose-scale-horiz-decr.target.gz
+  targets/chin/chin-width-decr.target.gz
+  targets/mouth/mouth-angles-up.target.gz
+  targets/eyes/{l,r}-eye-{scale,height1,height2,height3}-incr.target.gz
+
+The base mesh identifies the following contributors at release to CC0 in 2020.
+Data Collection AB, Joel Palmius and Jonas Hauquier.
+
+No MPFB source code or outside clothing or skin textures are included.
+Garments, hair, rig, skin shading and animation are authored for this game.
+
+
+------ dijkstrajs.txt ------
+```
+Dijkstra path-finding functions. Adapted from the Dijkstar Python project.
+
+Copyright (C) 2008
+  Wyatt Baldwin <self@wyattbaldwin.com>
+  All rights reserved
+
+Licensed under the MIT license.
+
+  http://www.opensource.org/licenses/mit-license.php
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+
+------ eventemitter3.txt ------
+The MIT License (MIT)
+
+Copyright (c) 2014 Arnout Kazemier
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+------ fflate.txt ------
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------ lucide.txt ------
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2026 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2026.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2026 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+------ meshoptimizer.txt ------
+MIT License
+
+Copyright (c) 2016-2024 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+------ n8ao.txt ------
+Creative Commons Legal Code
+
+CC0 1.0 Universal
+
+    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
+    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
+    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
+    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
+    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
+    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
+    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
+    HEREUNDER.
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator
+and subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for
+the purpose of contributing to a commons of creative, cultural and
+scientific works ("Commons") that the public can reliably and without fear
+of later claims of infringement build upon, modify, incorporate in other
+works, reuse and redistribute as freely as possible in any form whatsoever
+and for any purposes, including without limitation commercial purposes.
+These owners may contribute to the Commons to promote the ideal of a free
+culture and the further production of creative, cultural and scientific
+works, or to gain reputation or greater distribution for their Work in
+part through the use and efforts of others.
+
+For these and/or other purposes and motivations, and without any
+expectation of additional consideration or compensation, the person
+associating CC0 with a Work (the "Affirmer"), to the extent that he or she
+is an owner of Copyright and Related Rights in the Work, voluntarily
+elects to apply CC0 to the Work and publicly distribute the Work under its
+terms, with knowledge of his or her Copyright and Related Rights in the
+Work and the meaning and intended legal effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not
+limited to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display,
+     communicate, and translate a Work;
+ ii. moral rights retained by the original author(s) and/or performer(s);
+iii. publicity and privacy rights pertaining to a person's image or
+     likeness depicted in a Work;
+ iv. rights protecting against unfair competition in regards to a Work,
+     subject to the limitations in paragraph 4(a), below;
+  v. rights protecting the extraction, dissemination, use and reuse of data
+     in a Work;
+ vi. database rights (such as those arising under Directive 96/9/EC of the
+     European Parliament and of the Council of 11 March 1996 on the legal
+     protection of databases, and under any national implementation
+     thereof, including any amended or successor version of such
+     directive); and
+vii. other similar, equivalent or corresponding rights throughout the
+     world based on applicable law or treaty, and any national
+     implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention
+of, applicable law, Affirmer hereby overtly, fully, permanently,
+irrevocably and unconditionally waives, abandons, and surrenders all of
+Affirmer's Copyright and Related Rights and associated claims and causes
+of action, whether now known or unknown (including existing as well as
+future claims and causes of action), in the Work (i) in all territories
+worldwide, (ii) for the maximum duration provided by applicable law or
+treaty (including future time extensions), (iii) in any current or future
+medium and for any number of copies, and (iv) for any purpose whatsoever,
+including without limitation commercial, advertising or promotional
+purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
+member of the public at large and to the detriment of Affirmer's heirs and
+successors, fully intending that such Waiver shall not be subject to
+revocation, rescission, cancellation, termination, or any other legal or
+equitable action to disrupt the quiet enjoyment of the Work by the public
+as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason
+be judged legally invalid or ineffective under applicable law, then the
+Waiver shall be preserved to the maximum extent permitted taking into
+account Affirmer's express Statement of Purpose. In addition, to the
+extent the Waiver is so judged Affirmer hereby grants to each affected
+person a royalty-free, non transferable, non sublicensable, non exclusive,
+irrevocable and unconditional license to exercise Affirmer's Copyright and
+Related Rights in the Work (i) in all territories worldwide, (ii) for the
+maximum duration provided by applicable law or treaty (including future
+time extensions), (iii) in any current or future medium and for any number
+of copies, and (iv) for any purpose whatsoever, including without
+limitation commercial, advertising or promotional purposes (the
+"License"). The License shall be deemed effective as of the date CC0 was
+applied by Affirmer to the Work. Should any part of the License for any
+reason be judged legally invalid or ineffective under applicable law, such
+partial invalidity or ineffectiveness shall not invalidate the remainder
+of the License, and in such case Affirmer hereby affirms that he or she
+will not (i) exercise any of his or her remaining Copyright and Related
+Rights in the Work or (ii) assert any associated claims and causes of
+action with respect to the Work, in either case contrary to Affirmer's
+express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+ a. No trademark or patent rights held by Affirmer are waived, abandoned,
+    surrendered, licensed or otherwise affected by this document.
+ b. Affirmer offers the Work as-is and makes no representations or
+    warranties of any kind concerning the Work, express, implied,
+    statutory or otherwise, including without limitation warranties of
+    title, merchantability, fitness for a particular purpose, non
+    infringement, or the absence of latent or other defects, accuracy, or
+    the present or absence of errors, whether or not discoverable, all to
+    the greatest extent permissible under applicable law.
+ c. Affirmer disclaims responsibility for clearing rights of other persons
+    that may apply to the Work or any use thereof, including without
+    limitation any person's Copyright and Related Rights in the Work.
+    Further, Affirmer disclaims responsibility for obtaining any necessary
+    consents, permissions or other rights required for any use of the
+    Work.
+ d. Affirmer understands and acknowledges that Creative Commons is not a
+    party to this document and has no duty or obligation with respect to
+    this CC0 or use of the Work.
+
+------ peerjs-js-binarypack.txt ------
+Copyright (c) 2012 Eric Zhang, http://binaryjs.com
+
+(The MIT License)
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+------ peerjs.txt ------
+Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
+
+(The MIT License)
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+------ postprocessing.txt ------
+Copyright © 2015 Raoul van Rüschen
+
+This software is provided 'as-is', without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use of
+this software.
+
+Permission is granted to anyone to use this software for any purpose, including
+commercial applications, and to alter it and redistribute it freely, subject to
+the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not claim
+   that you wrote the original software. If you use this software in a product,
+   an acknowledgment in the product documentation would be appreciated but is
+   not required.
+
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source distribution.
+
+
+------ qrcode.txt ------
+The MIT License (MIT)
+
+Copyright (c) 2012 Ryan Day
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+
+------ sdp.txt ------
+Copyright (c) 2017 Philipp Hancke
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+------ surfaces.txt ------
+Interior material credits — CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Textures sourced from Poly Haven (https://polyhaven.com/license) and ambientCG (https://docs.ambientcg.com/license/).
+Derived maps combine source albedo, ambient occlusion where available, OpenGL tangent normals and measured roughness.
+Delivery copies use WebP encoding and mipmap-friendly dimensions. Shading parameters and tile scales are game-specific.
+
+planks  轻橡木直铺 · Dario Barresi, Charlotte Baglioni / Poly Haven · https://polyhaven.com/a/laminate_floor_02
+parquet  人字拼花地板 · Jenelle van Heerden, Sergej Majboroda / Poly Haven · https://polyhaven.com/a/herringbone_parquet
+walnut  胡桃木 · Jenelle van Heerden / Poly Haven · https://polyhaven.com/a/walnut_veneer
+oak  橡木 · Jenelle van Heerden / Poly Haven · https://polyhaven.com/a/oak_veneer_01
+linen  天然麻织布 · colormass, Rico Cilliers / Poly Haven · https://polyhaven.com/a/hessian_380
+velvet  天鹅绒 · colormass, Rico Cilliers / Poly Haven · https://polyhaven.com/a/velour_velvet
+leather  米白皮革 · Rob Tuytel / Poly Haven · https://polyhaven.com/a/leather_white
+plaster  哑光墙面 · Lennart Demes / ambientCG · https://ambientcg.com/view?id=Plaster001
+marble  浅纹大理石 · Lennart Demes / ambientCG · https://ambientcg.com/view?id=Marble012
+slate  深灰板岩 · Dimitrios Savva / Poly Haven · https://polyhaven.com/a/slate_floor
+tiles  小方砖 · Lennart Demes / ambientCG · https://ambientcg.com/view?id=Tiles036
+concrete  水泥地坪 · Dimitrios Savva, Rico Cilliers / Poly Haven · https://polyhaven.com/a/concrete_floor_worn_001
+brick  复古红砖 · Rob Tuytel / Poly Haven · https://polyhaven.com/a/red_brick
+wool  羊毛地毯 · Lennart Demes / ambientCG · https://ambientcg.com/view?id=Carpet016
+rattan  藤编 · Lennart Demes / ambientCG · https://ambientcg.com/view?id=Wicker011A
+grass  草坪 · Lennart Demes / ambientCG · https://ambientcg.com/view?id=Grass004
+
+
+------ three.txt ------
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+------ ws.txt ------
+Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
+Copyright (c) 2013 Arnout Kazemier and contributors
+Copyright (c) 2016 Luigi Pinca and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
