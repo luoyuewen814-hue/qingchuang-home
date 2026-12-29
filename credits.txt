@@ -550,6 +550,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
+------ sound.txt ------
+晴窗小屋 · 室内乐与环境音
+Sunroom — original instrumental recording created for this game using OpenAI Sound.
+Grove / Coast / Rain / Hearth — environmental recordings generated for this game using OpenAI Sound.
+The tracks were trimmed and looped for in-game playback. Placement and appliance sounds are also synthesised at run time by the game's own Web Audio engine.
+
+
+
 ------ surfaces.txt ------
 Interior material credits — CC0 1.0 Universal
 https://creativecommons.org/publicdomain/zero/1.0/

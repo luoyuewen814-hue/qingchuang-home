@@ -1,34 +1,86 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><title>晴窗小屋 · 一起装修</title><meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#262b29"><meta name="description" content="走进喜欢的房子，亲手布置，邀请朋友一起装修。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%231d423c'/%3E%3Cpath d='M8 22L24 9l16 13M13 19v20h22V19M19 26h10v13H19Z' stroke='%2392ecbe' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="晴窗小屋"><link rel="apple-touch-icon" href="./home-180.png"><link rel="manifest" href="./house.webmanifest"><link rel="preload" as="script" fetchpriority="high" href="./house-179888f1d641.js"><style>html,body{margin:0;background:#251e17}#loader[hidden],#porch [hidden]{display:none!important}
-#loader:not([hidden]){position:fixed;inset:0;z-index:30;display:grid;isolation:isolate;justify-items:center;align-content:center;align-content:safe center;overflow:auto;box-sizing:border-box;padding:16px 0 max(40px,env(safe-area-inset-bottom));color:#fff9ec;background:radial-gradient(ellipse at 64% 0,#825439 0%,#462e24 39%,#221e18 88%);font-family:system-ui,sans-serif}
-#porch{display:grid;justify-items:center;width:min(86vw,330px);text-align:center}
-#loader #porch h1{font-size:clamp(30px,3vw,45px);font-weight:550;line-height:1.45;margin:.17em -.226em .71em 0;letter-spacing:.226em}
-#porch nav{display:flex;align-items:stretch;width:100%;background:#160d0861;border-radius:18px;padding:4px;box-sizing:border-box;border:1px solid #fff3dd35}
-#porch nav button{background:none;cursor:pointer;color:#ffedd7;display:flex;align-items:center;justify-content:center;border:0;border-radius:14px;flex:1;font:500 15px/1 system-ui,sans-serif;min-height:42px;letter-spacing:.1em;padding:0}
-#porch nav [aria-pressed=true]{color:#292215;background:#ffe6b9;box-shadow:0 3px 12px #1f140f21}
-#entry-info,#entry-join{height:54px;display:grid;align-items:center;font-size:13px;color:#ffeed8c9;width:100%}
-#entry-key{display:block;background:#20150f80;box-sizing:border-box;width:100%;border-radius:12px;font:16px system-ui,sans-serif;text-align:center;padding:8px 9px;min-height:42px;color:#fff8e7;outline-color:#b5eace;border:1px solid #ffefcf52}
-#entry-key::placeholder{color:#ffeaceb3;font-size:13px}
-#loader #entry-mark{height:clamp(45px,10vh,72px);color:#ffe9c1}
-#loader:not([hidden]) progress{display:block;height:5px;border-radius:50px;border:none;overflow:hidden;background:#faedd52c;width:min(86vw,330px);margin:11px 0 0;accent-color:#adeccd}
-#loader:not([hidden]) p{font-size:13px;letter-spacing:.06em;line-height:1.62;margin:12px 0 0;text-align:center;color:#fff3ddde;min-height:22px;max-width:90vw}
-@media(max-height:515px){#loader #entry-mark{display:none}#loader #porch h1{font-size:26px;margin-bottom:.45em}#loader #arrival-note{position:static;margin-top:8px}#loader:not([hidden]){padding:10px 0}#entry-info,#entry-join{height:50px}#loader:not([hidden]) progress{margin-top:4px}}
-#loader #retry-entry{margin-top:14px;min-height:44px;border:1px solid #ffead070;border-radius:16px;background:#160d0861;color:#ffe6b9;font-size:14px;padding:6px 16px;cursor:pointer}
-#loader #retry-transfer{margin-top:14px;min-height:44px;border-radius:15px}#loader #retry-transfer[hidden]{display:none}
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="晴窗小屋"><link rel="apple-touch-icon" href="./home-180.png"><link rel="manifest" href="./house.webmanifest"><link rel="preload" as="script" fetchpriority="high" href="./house-bf24e6dc6ede.js"><style>html,body{margin:0;background:#112f2b}#loader[hidden],#porch [hidden],#loader [hidden]{display:none!important}
+#loader:not([hidden]){
+ --wing:clamp(380px,38vw,690px);--book:min(26vw,410px);--lime:#bdebd0;
+ position:fixed;inset:0;display:grid;z-index:30;isolation:isolate;justify-items:center;align-content:center;align-content:safe center;
+ overflow:auto;overscroll-behavior:none;box-sizing:border-box;
+ padding:max(16px,env(safe-area-inset-top)) max(16px,calc(100vw - var(--wing))) max(30px,env(safe-area-inset-bottom)) max(0px,env(safe-area-inset-left));
+ color:#fff9ea;background:radial-gradient(ellipse at 0 0,#34594d 0%,transparent 60%),#102f2b;
+ font:400 15px/1.56 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;text-align:center
+}
+#frame-view{display:block;position:absolute;z-index:-2;inset:0 0 0 var(--wing);margin:0;overflow:hidden;background:#315449;pointer-events:none}
+#frame-view picture,#frame-view img{display:block;width:100%;height:100%;object-fit:cover;object-position:48% 55%}
+#frame-view:after{content:'';position:absolute;inset:0;background:linear-gradient(130deg,#183a251c,transparent 46%),linear-gradient(0deg,#251a115e,transparent 26%);border-left:1px solid #ffedbd48}
+#frame-view figcaption{display:flex;align-items:center;gap:10px;position:absolute;z-index:2;left:clamp(20px,3vw,52px);bottom:max(4vh,env(safe-area-inset-bottom));color:#fffaf1;letter-spacing:.1em;font-size:13px;text-shadow:0 1px 5px #100d09}
+#frame-view figcaption span{display:block;width:24px;height:1px;background:#ffefd5bf}
+#porch{display:grid;justify-items:center;width:clamp(284px,var(--book),calc(var(--wing) - 42px));box-sizing:border-box;text-align:center}
+#porch header{margin-bottom:clamp(28px,7vh,79px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#loader #entry-mark{width:auto;height:clamp(54px,9vh,75px);color:#f4deae}
+#loader #porch h1{font:620 clamp(36px,3.45vw,58px)/1.36 'Songti SC','STSong','Source Han Serif SC','SimSun',serif;margin:0 -.171em 0 0;letter-spacing:.171em;color:#fffbee}
+#porch nav{display:flex;align-items:stretch;width:100%;gap:8px}
+#porch nav button{
+ cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;flex:1;
+ background:#f2fff60c;color:#fff9ec;border:1px solid #fffbe739;border-radius:17px;min-height:clamp(74px,9vh,99px);
+ padding:0;letter-spacing:.053em;font:500 15px/1.2 system-ui,sans-serif;-webkit-tap-highlight-color:transparent;
+ transition:background-color .15s,color .15s
+}
+#porch nav svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){#porch nav button:hover{background:#f2fff619}}
+#porch nav [aria-pressed=true],#porch nav [aria-pressed=true]:hover{background:var(--lime);color:#16392f;border-color:var(--lime);box-shadow:0 3px 16px #11191020}
+#porch nav button:focus-visible{outline:2px solid #ffe7ac;outline-offset:3px}
+#entry-info,#entry-join{display:grid;box-sizing:border-box;place-items:center;height:66px;color:#ecf4e9;font-size:14px;letter-spacing:.018em;width:100%}
+#entry-key{display:block;background:#0c191959;box-sizing:border-box;width:100%;border-radius:13px;font:16px system-ui,sans-serif;text-align:center;padding:8px 9px;min-height:46px;color:#fff8e7;outline-color:#b5eace;border:1px solid #ffefcf52}
+#entry-key::placeholder{color:#fff9e6b9;font-size:14px}
+#loader:not([hidden]) progress{display:block;height:5px;border-radius:50px;border:none;overflow:hidden;background:#faedd52c;width:clamp(284px,var(--book),calc(var(--wing) - 42px));margin:clamp(22px,6vh,73px) 0 0;accent-color:var(--lime)}
+#loader:not([hidden]) p{font-size:13px;letter-spacing:.032em;line-height:1.66;margin:15px 0 0;text-align:center;color:#fff7e5;min-height:23px;max-width:calc(var(--wing) - 32px)}
+#loader:not([hidden]) #arrival-note{font-size:12px;line-height:1.57;position:static;inset:auto;width:calc(var(--wing) - 38px);max-width:92vw;display:flex;justify-content:center;align-items:flex-start;margin:3px auto 0;color:#d5e9d8c7}
+#loader:not([hidden]) #arrival-note{min-height:36px;letter-spacing:.01em}
+#loader:not([hidden]):has(#porch):not(:has(#arrival-note)):after{content:'';display:block;height:39px;grid-row:4}
+#loader #retry-entry,#loader #retry-transfer{margin-top:12px;min-height:44px;border:1px solid #ffead070;border-radius:16px;background:#0a211c61;color:#ffe6b9;font-size:14px;padding:6px 16px;cursor:pointer}
+#loader:not(:has(#porch)):not([hidden]){padding-inline:16px}
+@media(max-width:890px){#loader:not([hidden]){--wing:max(355px,43vw)}}
+@media(max-width:670px) and (min-height:520px),(max-aspect-ratio:19/20){
+ #loader:not([hidden]){--wing:100vw;--book:min(82vw,397px);--cover:clamp(166px,49vh,calc(100vh - 332px));padding:max(calc(var(--cover) + 8px),env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));align-content:center;align-content:safe center}
+ #frame-view{inset:0 0 auto;height:var(--cover)}
+ #frame-view:after{border:0;background:linear-gradient(0deg,#102f2b43,transparent 31%)}
+ #frame-view figcaption{left:auto;right:18px;font-size:12px;bottom:12px}
+ #frame-view img{object-position:48% 62%}
+ #porch header{flex-direction:row;gap:14px;margin-bottom:clamp(16px,3vh,43px)}
+ #loader #entry-mark{height:clamp(33px,4.71vh,58px)}
+ #loader #porch h1{font-size:clamp(29px,4.12vh,46px)}
+ #entry-info,#entry-join{height:59px;font-size:13px}
+ #porch nav button{min-height:clamp(62px,8.38vh,90px);gap:6px}
+ #porch nav svg{height:22px;width:22px}
+ #loader:not([hidden]) progress{margin-top:clamp(9px,2vh,31px)}
+ #loader:not([hidden]) p{margin-top:11px}
+}
+@media(max-height:590px) and (min-aspect-ratio:1/1),(max-height:519px){
+ #loader:not([hidden]){--wing:min(100vw,380px);padding-block:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom))}
+ #loader #entry-mark{height:33px}#porch header{flex-direction:row;gap:12px;margin-bottom:18px}
+ #loader #porch h1{font-size:28px}#porch nav button{min-height:51px;flex-direction:row;gap:6px;font-size:14px}
+ #porch nav svg{height:19px;width:19px}#entry-info,#entry-join{height:56px;font-size:13px}
+ #frame-view figcaption{font-size:12px}#loader:not([hidden]) progress{margin-top:7px}#loader:not([hidden]) p{margin-top:8px}
+}
+@media(max-height:519px) and (max-width:629px){#loader:not([hidden]){padding:8px 6px}#frame-view{display:none}}
+@media(max-width:359px){#loader:not([hidden]){--book:min(86vw,320px)}#entry-info{font-size:12px}#porch,#loader:not([hidden]) progress{width:92vw}}
 </style></head><body><div id="loader">
+<figure id="frame-view">
+<picture><source media="(max-width:640px)" srcset="./views/home-0.webp"><img src="./views/arrival.webp" alt="" width="1360" height="864" fetchpriority="low" decoding="async"></picture>
+<figcaption>城市两居<span></span>实机留影</figcaption>
+</figure>
 <section id="porch" aria-label="进屋方式">
-<svg viewBox="0 0 76 66" id="entry-mark" width="76" height="66" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.25" aria-hidden="true"><circle cx="55" cy="15" r="8" fill="#ffd484" stroke="none"/><path d="m6 35 30-24 32 24M13 30v29h30m17-29v16M25 52V32h22v14M36 32v19M25 42h22M47 55h23m-17 6h11" /></svg>
-<h1>晴窗小屋</h1>
+<header><svg viewBox="0 0 76 66" id="entry-mark" width="76" height="66" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.25" aria-hidden="true"><circle cx="55" cy="15" r="8" fill="#ffd484" stroke="none"/><path d="m6 35 30-24 32 24M13 30v29h30m17-29v16M25 52V32h22v14M36 32v19M25 42h22M47 55h23m-17 6h11" /></svg>
+<h1>晴窗小屋</h1></header>
 <nav aria-label="选择进屋后要做的事">
-<button type="button" data-start="home">装修</button>
-<button type="button" data-start="life">生活</button>
-<button type="button" data-start="friends">联机</button>
+<button type="button" data-start="life"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 10h15v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7Zm15 1h2.5a3.5 3.5 0 1 1 0 7H19M8 3c-2 2 2 2.5 0 4m6-4c-2 2 2 2.5 0 4M3 24h19"/></svg>生活</button>
+<button type="button" data-start="home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="4" width="17" height="7.6" rx="2.4"/><rect x="11" y="17" width="4.3" height="9" rx="1.6"/><path d="M20 8h2.6c1.6 0 2 .7 2 2v2.5c0 1.5-.8 2.1-2 2.1h-7.3q-2.2 0-2.2 2.4"/></svg>装修</button>
+<button type="button" data-start="friends"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10.6" cy="9" r="4.6"/><path d="M2.3 23v-1c.5-4.7 3.6-6 8.3-6s8.1 1.3 8.4 6v1M18 5c4.8.4 4.8 7 0 8m3.2 3.5c3 .7 4.4 2.8 4.6 6.5"/></svg>联机</button>
 </nav>
 <div id="entry-info">准备好后自动进入小屋</div>
 <div id="entry-join" hidden><input type="text" id="entry-key" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="512" aria-label="房间码或邀请链接" placeholder="输入房间码或粘贴邀请链接"></div>
 </section>
-<progress max="1" value=".03"></progress><p>正在载入游戏</p>
+<progress aria-label="进屋进度" max="1" value=".03"></progress><p>正在载入游戏</p>
 </div>
 <script>
 (function(){
@@ -36,7 +88,7 @@
  // The connection may stall even before the complete HTML arrives.
  // Offer a way out without automatically restarting a slow live transfer.
  setTimeout(()=>{
-  if(window.__POCKET__||document.getElementById('loader').hidden)return
+  if(window.__POCKET__||document.getElementById('loader').hidden||!tray.isConnected)return
   const retry=document.createElement('button')
   retry.id='retry-entry';retry.textContent='网页连接较慢，点此重新连接'
   retry.onclick=()=>location.reload()
@@ -51,9 +103,9 @@
   for(const b of tray.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.start===mode?'true':'false')
   const join=mode==='friends'
   field.parentElement.hidden=!join;note.hidden=join
-  note.textContent=mode==='life'?'进屋后直接使用家具':'准备好后自动进入小屋'
+  note.textContent=mode==='life'?'轻点家具使用，长按就能布置':'进屋后可选户型、换风格或自由布置'
  }
- choose('home')
+ choose('life')
  invite()
  window.addEventListener('hashchange',()=>{if(!document.getElementById('loader').hidden)invite()})
  tray.onclick=e=>{
@@ -596,6 +648,11 @@ button.portrait .checkmark{width:19px;height:19px}button.portrait .checkmark svg
 .journey .trip{height:39px;padding:0 15px;font-weight:600;gap:8px;color:#fff9ee}
 .journey .trip svg{color:var(--mint)}
 .journey .trip:hover{background:#ffffff19}
+.journey .wider-lane{color:var(--mint)}
+@media(max-width:420px){
+ .journey:has(.wider-lane) .trip{padding-inline:10px;gap:5px;font-size:12px}
+ .journey:has(.wider-lane) .trip svg{width:16px}
+}
 @media(max-height:450px){.journey{top:calc(var(--gTop) + var(--control) + 8px)}.journey .trip{height:34px;font-size:12px;padding:0 11px}}
 @media(max-width:600px) and (orientation:portrait){.journey{top:calc(var(--gTop) + 56px)}.journey .trip{font-size:13px}}
 
@@ -603,6 +660,11 @@ button.portrait .checkmark{width:19px;height:19px}button.portrait .checkmark svg
 #hud .life-go{pointer-events:none;position:absolute;top:calc(var(--gTop) + 64px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.5em;border-radius:24px;padding:9px 17px;font-size:13px}
 .life-count,.hand-carry{position:absolute;top:var(--gTop);height:var(--control);border-radius:14px;padding:0 1em;right:var(--gRight);font-weight:600}
 .hand-carry{top:calc(var(--gTop) + var(--control) + 10px);height:36px;font-size:13px}
+.cup-carry{position:absolute;right:var(--gRight);top:calc(var(--gTop) + var(--control) + 10px);display:flex;align-items:center;gap:2px;border-radius:14px;padding:3px;pointer-events:auto;font-size:13px}
+.cup-carry button{border-radius:10px;padding:0 9px;height:36px;gap:5px;font-size:inherit}
+.cup-carry svg{color:var(--mint)}
+.cup-carry strong{font-size:13px;padding:0 10px;font-weight:500}
+@media(max-width:480px){.cup-carry{font-size:12px}.cup-carry button{padding:0 7px}}
 .life-count svg,.hand-carry svg,.interact{color:var(--mint)}
 .act-panel{display:flex;flex-direction:column;position:absolute;right:var(--gRight);bottom:calc(var(--gBottom) + var(--control) + 20px);padding:9px 12px 12px;border-radius:19px;min-width:230px}
 .active-title{display:flex;gap:12px;align-items:center;height:33px;padding-left:6px}
@@ -699,6 +761,60 @@ body.doze:after{opacity:1}
 .cook-today{display:flex;gap:9px;justify-content:flex-start;width:100%;margin-bottom:11px;padding:11px 13px;border:1px solid #e2b78845;background:linear-gradient(107deg,#cb804746,#e3a15314);font-size:14px}
 .cook-today small{margin-left:auto;color:#e7cb9d}
 .cook-today svg{color:#efc790}
+.seed-book .scroll .foot-help{margin:2px 0 14px}
+.recipe-grid.seed-grid .recipe.seed{color:#4b3526;min-height:104px;position:relative;justify-content:flex-start;gap:2px;padding:13px 14px;border-radius:9px 17px 9px 9px;background:linear-gradient(124deg,#fffbee,#f9eedc 71%,#ecdbc1);box-shadow:inset 0 -4px var(--plate)}
+.seed-grid .seed .packet{width:52px;height:52px;position:absolute;right:7px;top:7px;transform:rotate(-9deg)}
+.recipe-grid .seed b{font-size:19px;margin-top:0;letter-spacing:.025em}
+.recipe-grid .seed small{position:absolute;bottom:13px;right:12px;color:var(--plate);font-size:11px}
+.recipe-grid .seed span{color:#684831;font-size:12px}
+.recipe-grid .seed strong{padding:6px 0 0;color:var(--plate)}
+.recipe-grid .seed:last-child:nth-child(odd){grid-column:1/-1}
+.seed-grid .seed:last-child:nth-child(odd) .packet{width:75px;height:75px;top:10px;right:15%}
+.recipe-grid.seed-grid .recipe.seed:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px var(--plate),inset 0 -4px var(--plate);background:#fffaec}
+@media(max-width:445px){
+ .recipe-grid.seed-grid .recipe.seed{min-height:96px;padding:11px}
+ .seed-grid .seed .packet{width:40px;height:40px;top:6px;right:4px}
+ .recipe-grid .seed b{font-size:16px}
+ .recipe-grid .seed span{font-size:11px}
+ .recipe-grid .seed small{font-size:10px;right:7px}
+ .recipe-grid .seed strong{font-size:12px;gap:1px}
+}
+@media(max-width:370px){
+ .seed-grid .seed .packet{width:32px;height:32px}
+ .recipe-grid.seed-grid .recipe.seed{padding:10px 8px;min-height:86px}
+ .recipe-grid .seed b{font-size:15px}
+}
+@media(max-height:678px) and (orientation:portrait){
+ .seed-book.dialog{gap:8px;padding-block:11px}
+ .seed-book .scroll .foot-help{margin:1px 0 9px;line-height:1.5}
+ .seed-book footer{padding-top:0}
+ .seed-book .seed-grid .seed:last-child:nth-child(odd){min-height:70px;padding-block:8px}
+ .seed-book .seed-grid .seed:last-child:nth-child(odd) .packet{width:60px;height:60px;top:8px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .seed-book.dialog{gap:6px;width:min(780px,calc(100% - var(--gLeft) - var(--gRight)));padding:10px 13px}
+ .seed-book .scroll .foot-help{font-size:12px;margin:0 0 8px;line-height:1.5}
+ .seed-book .seed-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .seed-book .recipe-grid.seed-grid .recipe.seed{padding:8px;min-height:78px}
+ .seed-book .recipe-grid .seed b{font-size:15px}
+ .seed-book .recipe-grid .seed strong{padding:1px 0 0;font-size:12px;gap:0}
+ .seed-book .recipe-grid .seed span{font-size:11px}
+ .seed-book .recipe-grid .seed .packet{width:24px;height:24px;right:2px;top:3px}
+ .seed-book .recipe-grid .seed small{font-size:10px;bottom:10px;right:6px}
+ .seed-book .recipe-grid .seed:last-child:nth-child(odd){grid-column:span 2}
+ .seed-book .recipe-grid .seed:last-child:nth-child(odd) .packet{width:62px;height:62px;right:21%;top:7px}
+ .seed-book footer{padding-top:0}
+ .seed-book footer button{min-height:34px}
+}
+@media(max-height:460px) and (max-width:575px) and (orientation:landscape){
+ .seed-book .recipe-grid .seed strong{font-size:11.5px}
+ .seed-book .recipe-grid .seed .packet{width:22px;height:22px;right:3px;top:5px}
+ .seed-book .recipe-grid .seed small{right:5px}
+}
+@media(max-width:541px) and (orientation:landscape){
+ .seed-book .recipe-grid.seed-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .seed-book .recipe-grid .seed:last-child:nth-child(odd){grid-column:1/-1}
+}
 .recipe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 .recipe-grid .recipe{display:flex;flex-direction:column;gap:5px;align-items:flex-start;padding:14px 16px;color:#422e24;border-radius:17px;text-align:left;background:linear-gradient(145deg,#fff8ec,#f2e5d6)}
 .recipe-no{width:100%;display:flex;justify-content:space-between;align-items:center;color:var(--plate);font-weight:680}
@@ -1024,6 +1140,239 @@ body.doze:after{opacity:1}
 }
 @media(max-height:550px){
  .lighting-edit .rail-maker .rail-plane{min-height:146px;max-height:171px;width:clamp(214px,calc(171px * var(--shape)),100%)}
+}
+
+
+/* Real product names stay legible on mouse, touch and keyboard. */
+.goods .good-name{position:absolute;left:3px;right:3px;bottom:0;z-index:1;text-align:center;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#332922;font:550 clamp(11px,.88vw,14px)/1.52 system-ui,"Microsoft YaHei",sans-serif;pointer-events:none}
+.goods .good .product{top:calc(50% - 9px);height:calc(100% - 19px);width:97%;aspect-ratio:auto}
+@supports (width:1cqw){
+ .goods .good .product{aspect-ratio:232/172;width:min(99cqw,calc(134cqh - 26px));height:auto}
+ .goods .good-name{font-size:clamp(10px,12cqw,13.5px)}
+}
+.panel.catalog .goods{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;grid-auto-rows:minmax(70px,1fr);grid-template-rows:repeat(4,minmax(70px,1fr));padding:3px}
+@media(max-height:648px),(orientation:portrait) and (max-width:764px){
+ .panel.catalog .goods{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(64px,1fr));grid-auto-rows:minmax(64px,1fr)}
+}
+
+.edit-head .repeater{padding:0 10px;gap:5px;font-size:13px;min-height:35px;border:1px solid var(--rim)}
+.edit-head .repeater.on{background:var(--mint);color:#13352d}
+.edit-head>div{min-width:0}
+.edit-head button{flex-shrink:0}
+[data-panel=design] .editbox .edit-row{display:none}
+[data-panel=design] .edit-head{padding:0;margin:0;border:0}
+@media(max-width:960px),(max-height:510px){
+ .editbox .edit-head{gap:4px;min-width:0}
+ .editbox .edit-head .square{width:32px}
+ .editbox .edit-head .repeater{font-size:12px;padding:0 8px}
+ .editbox .edit-head .repeater svg{display:none}
+}
+@media(max-width:440px),(orientation:landscape) and (max-width:790px){
+ .editbox .edit-head .product{display:none}
+ .editbox .edit-head .edit-name{font-size:14px}
+ .editbox .edit-head #measure{font-size:10px}
+}
+@media(max-width:359px){.editbox .edit-head{gap:1px}.editbox .edit-head .square{width:29px}}
+
+
+/* Arrival, room selector and the four grouped controls for walking. */
+.cinema .top-left,.cinema .pair-tools,.cinema .journey,.cinema .home-base .dock{background:linear-gradient(107deg,#392e24b5,#28251fba);border-color:#fff6e04d;box-shadow:0 3px 12px #30201617;backdrop-filter:blur(18px) saturate(1.04);-webkit-backdrop-filter:blur(18px) saturate(1.04)}
+.home-base .dock button{padding-inline:15px;font-weight:550;gap:.47em;min-width:0}
+.home-base .dock button:not(.primary) svg{color:#ffe6b1}
+.home-base .dock button+button:not(.primary):before{content:"";display:block;position:absolute;top:26%;bottom:26%;width:1px;left:0;background:#fff3}
+.cinema .home-base .dock{flex:none;padding:4px}
+.cinema .journey{min-height:37px}
+.cinema .journey button{font-size:.93em;font-weight:520}
+.cinema .social{left:auto}
+.cinema .social .square{padding-inline:0}
+.active-title button.edit-actor+button{margin-left:0}
+.active-title button.edit-actor{color:var(--mint)}
+.active-title>span{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.active-title>b{flex-shrink:0}
+.active-title button{flex-shrink:0}
+.panel .brush-toggle.on{color:#16281f;background:var(--mint)}
+.listbox select{-webkit-appearance:none;appearance:none;background-image:none;padding-right:2.4em}
+.listbox>svg{width:14px;height:14px;right:10px}
+.listbox::after{display:none!important}
+.panel.design>.tabs{flex-shrink:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px;align-items:center;scroll-padding-inline:2px}
+.panel.design>.tabs button{flex:1 0 auto}
+body[data-panel=rooms] .panel.little{right:auto;left:var(--gLeft);top:calc(var(--gTop) + var(--control) + 10px);bottom:auto;max-height:calc(100% - var(--gTop) - var(--gBottom) - var(--control) - 10px);max-width:calc(100vw - var(--gLeft) - var(--gRight))}
+@media(orientation:portrait) and (max-width:640px){
+ .cinema .home-base{left:auto;right:var(--gRight);gap:5px}
+ .cinema .home-base .dock button{height:48px;min-width:54px;gap:4px;flex-direction:column;font-size:12px;line-height:1.05;padding:4px 10px}
+ .cinema .home-base .dock svg{height:19px;width:19px}
+ .cinema .home-base>button.rise{height:48px;min-width:82px;min-height:0}
+ .cinema .top-left .where{padding-inline:9px;gap:7px}
+ .cinema .top-left .party{position:relative;inset:auto;min-height:var(--control);border:0;background:transparent;border-radius:10px;font-size:11px;gap:4px;padding:0 7px}
+ .cinema .top-left .party:before{display:block}
+ .cinema .top-left:has(.party) .where span{max-width:19vw}
+ .cinema .social .square{width:38px;max-width:none}
+ .cinema .where span{max-width:36vw}
+ .cinema .base .start-edit{background:var(--mint)}
+ .cinema.sticking[data-edit="no"][data-panel=""] #stick{bottom:calc(var(--gBottom) + 14px)}
+ .cinema .act-panel{bottom:calc(var(--gBottom) + 132px)}
+ .cinema:not(.sticking) .act-panel{bottom:calc(var(--gBottom) + 69px)}
+ .cinema .active-title{gap:5px}
+ .cinema .active-title>b{max-width:42vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
+@media(max-height:475px) and (orientation:landscape){
+ .cinema .home-base .dock button{padding:4px 12px;min-height:36px;height:37px}
+ .cinema .home-base .dock{padding:3px}
+}
+@media(max-width:375px){
+ .cinema .social .square{width:32px}
+ .cinema .top-left:has(.party) .where span{max-width:16vw}
+ .cinema .where svg:last-child{display:none}
+ .cinema .home-base .dock button{padding-inline:8px}
+ .panel.surface footer{gap:4px}
+ .panel.surface footer button{padding:0 10px}
+}
+
+.wire-sheet .linked-lamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:3px}
+.wire-sheet .wire-target{display:flex;align-items:center;flex-direction:column;gap:4px;white-space:normal;background:#fff1;padding:5px 6px 10px;height:auto}
+.wire-sheet .wire-target.on{box-shadow:0 0 0 2px var(--mint);background:#93ffcb26}
+.wire-target .product{display:block;aspect-ratio:232/172;width:100%;background-color:#e4d7c5;border-radius:9px}
+.wire-target b{font-size:14px}
+.wire-target small{font-size:12px;color:var(--hint)}
+.wire-target.on small{color:var(--mint)}
+@media(max-width:480px){.wire-sheet .linked-lamps{grid-template-columns:1fr 1fr}}
+
+
+/* Reserve a full touch target for all four starts, even in landscape. */
+.house-choice .selectable{max-width:100%;box-sizing:border-box}
+.house-choice .selectable button{padding-inline:clamp(7px,1.03vw,18px);white-space:nowrap;flex:1}
+@media(max-width:780px){.house-choice .selectable button{font-size:12px;padding-inline:6px}}
+@media(max-width:672px) and (orientation:landscape){.house-choice .selectable{display:grid;grid-template-columns:repeat(2,1fr)}}
+.renew-sheet{width:min(92vw,470px)}
+.renew-total,.renew-photo,.renew-layers{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.renew-sheet progress{width:100%;height:8px;border:0;accent-color:var(--mint,#9ae5c6);margin:8px 0 12px}
+.renew-sheet progress::-webkit-progress-bar{background:#fff2;border-radius:8px}
+.renew-sheet progress::-webkit-progress-value{background:#ade8c9;border-radius:8px}
+.renew-sheet .letter-rooms{flex-wrap:wrap}
+.renew-sheet .letter-rooms button{min-height:34px}
+.renew-room{margin:18px 0 9px;font-weight:680}
+.renew-layers button,.renew-photo button{padding:10px 4px;flex:1;min-height:45px;gap:.34em;font-size:clamp(11px,3.3vw,14px)}
+.renew-layers button.ready{color:#adedca;opacity:.9}
+.renew-sheet p{font-size:13px;opacity:.83;line-height:1.6}
+@media(max-width:367px){.renew-layers button,.renew-photo button{flex-direction:column}}
+
+button.wall-intro{margin:10px 0 4px;justify-content:flex-start;padding:0 12px}
+.wall-intro span{margin-left:auto;opacity:.77;font-size:12px}
+.wall-art{padding:4px 0 12px;margin-bottom:8px;border-bottom:1px solid var(--border,#ffffff20)}
+.wall-patterns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 9px}
+.wall-patterns button{flex-direction:column;gap:2px;min-height:59px;background:#ffffff0c;border:1px solid #fff2db26;font-size:12px;border-radius:12px;padding:0 1px}
+.wall-patterns button[aria-pressed=true]{background:var(--mint);color:#1e382f}
+.wall-patterns svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.wall-art h3{margin-bottom:4px;font-size:13px}
+.wall-art .slider{margin-block:7px}
+.wall-art .pair{min-height:35px}
+.wall-art .pair small{font-size:12px}
+.wall-art .chip{min-height:32px;font-size:12px}
+
+
+@media(orientation:portrait) and (max-width:900px){
+ .panel.surface{max-height:51%;gap:7px;padding:10px 12px;overflow:hidden}
+ .surface .surface-scroll{padding-right:1px}
+ .panel.surface footer{padding-top:.45em}
+ .surface header h2{font-size:19px}
+ .surface .tabs.wrap .chip{font-size:12px;min-height:30px}
+ .panel.surface .wall-patterns button{min-height:51px}
+ .panel.surface .wall-intro{min-height:35px}
+}
+
+.wall-lineup{padding:0 0 7px;border-bottom:1px solid var(--border);margin-bottom:5px}
+.wall-lineup .print-options{display:flex;gap:5px;margin-top:4px}
+.wall-lineup .print-options button{flex:auto;font-size:12px;padding:5px;min-height:39px}
+
+
+/* Rulers are non-interactive ink. Only the existing nudge tray accepts input. */
+#layer>.tape-map{position:absolute;inset:0;pointer-events:none!important;overflow:hidden;color:#d1ffea;font:600 12px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#layer>.tape-map>*{pointer-events:none}
+.nudge .tape-key{color:var(--mi,#bbf4d9);border-left:1px solid var(--rim);border-radius:3px 11px 11px 3px}
+.tape-dialog .tape-row,.tape-dialog .tape-input{display:flex;align-items:center;gap:8px}
+.tape-dialog .tape-row button{flex:1;padding:.55em .33em;min-height:42px}
+.tape-edge{display:flex;flex-direction:column;gap:4px;background:#ffffff0c;border:1px solid var(--rim);border-radius:12px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tape-edge[aria-pressed=true]{background:#abfcd423;border-color:#b4ffd9;color:#caffea}
+.tape-edge[aria-pressed=true] small{color:inherit}
+.tape-dialog .tape-input{margin-top:14px}
+.tape-input input{width:4.8em;flex:1;min-width:0;padding:.56em .42em;font-size:16px;text-align:right;border-radius:9px;border:1px solid var(--rim);background:#0e151438;color:inherit}
+.tape-input input:focus{outline:2px solid var(--mi,#acebcc);outline-offset:-1px}
+.tape-input span{font-size:.91em}
+.tape-dialog .tape-input button{padding:.52em .75em}
+.tape-dialog .tape-error{font-size:.88em;color:#ffbca9;margin:.55em 0}
+.tape-dialog h3{font-size:.93em;margin-top:1.15em;color:var(--hint)}
+.tape-note{display:block;margin:1.3em 0 .2em;line-height:1.62}
+.tape-dialog .scroll{scroll-padding-block:20px}
+@media(max-width:410px){
+ .editbox .nudge{max-width:100%;gap:2px}
+ .editbox .nudge .square{width:clamp(31px,10vw,39px)}
+ .editbox .nudge .step-unit{min-width:4em}
+ .tape-dialog .tape-row,.tape-dialog .tape-input{gap:5px}
+ .tape-dialog .tape-input button{padding:.5em}
+}
+@media(max-height:485px){
+ .tape-dialog{padding:13px 20px;gap:9px}
+ .tape-dialog .tape-row button{min-height:35px;padding:.4em .33em}
+ .tape-dialog .tape-input{margin-top:7px}
+ .tape-dialog .tape-note,.tape-dialog h3{margin-top:.62em}
+}
+
+
+.vessel-head{margin-top:.28em}
+.panel.vase-panel header .square{min-width:40px;min-height:38px}
+@media(max-height:355px){.panel.vase-panel header .square{min-height:34px}}
+.vessel-pair,.vessel-shape{display:flex;align-items:center;gap:.48em;margin-top:.6em}
+.vessel-pair small{flex:none;min-width:40px;text-align:center}
+.vessel-pair select,.vessel-shape .sub{flex:1;min-width:0;min-height:38px;padding:.52em .44em}
+.vessel-shape .sub.on{background:#c6f7dc;color:#153727;border-color:#ccfff0}
+
+
+/* Keep the size switch on the title line so the preview stays clear. */
+.house-choice .scale-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.house-choice .scale-tabs{flex:none;margin:0;padding:3px;align-self:center}
+.house-choice .scale-tabs button{min-height:32px;padding:4px 14px;font-size:14px;white-space:nowrap}
+@media(max-width:900px),(max-height:570px){
+ .house-choice .scale-row{gap:8px}
+ .house-choice .scale-tabs button{min-height:30px;font-size:12px;padding:4px 10px}
+}
+@media(max-width:355px),(max-height:411px) and (orientation:landscape) and (max-width:697px){
+ .house-choice .scale-row{gap:5px}
+ .house-choice .scale-row h1{font-size:19px}
+ .house-choice .scale-tabs button{padding-inline:7px}
+}
+
+
+.space-header,.space-tour{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.space-header>h3{margin:0}
+.space-header .sub{font-size:.92em}
+.space-tour{position:absolute;bottom:var(--gBottom);right:var(--gRight);padding:6px;width:max-content;max-width:calc(100% - var(--gLeft) - var(--gRight));animation:show .12s ease}
+.space-tour .segment{width:auto;margin:0;background:#211c162e}
+.space-tour button{min-height:39px;padding-inline:14px;white-space:nowrap}
+@media(max-width:672px){
+ .space-tour{gap:5px}
+ .space-tour button{padding-inline:10px;font-size:13px}
+}
+
+
+/* Optional room dimensions. The walking view keeps all its screen area. */
+.reach-room{font-size:.93em;align-items:center}
+.reach-room button{min-width:0;min-height:36px}
+.room-measures{font-size:13px;min-height:36px;padding:0 11px;gap:6px}
+.home-metrics,.where-am-i,.room-measure span{display:flex;align-items:center;gap:7px}
+.home-metrics{justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid #ead9bc32;border-radius:14px;color:#f7ebd7;background:linear-gradient(118deg,#f1d1a013,#f4e8d405)}
+.home-metrics b{display:block;margin-top:4px;font-size:clamp(17px,1.45vw,22px);white-space:nowrap}
+.home-metrics span,.home-metrics small{font-size:12px;line-height:1.63;color:#efe6d6d4}
+.home-metrics span{text-align:right}
+.where-am-i{font-size:13px;color:var(--mint,#adeccf);padding:15px 1px 10px}
+.room-measure{display:grid;grid-template-columns:minmax(0,1fr) auto 5.55em;align-items:center;text-align:left;font-size:14px;min-height:46px;padding:8px 10px;border-radius:8px;width:100%;gap:6px;border-bottom:1px solid #e0dfca1f;font-variant-numeric:tabular-nums}
+.room-measure span:nth-child(2){font-size:.91em;opacity:.8;white-space:nowrap}
+.room-measure b{text-align:right;font-size:.94em;white-space:nowrap}
+.room-measure svg{flex-shrink:0;opacity:.86}
+@media(max-width:470px),(max-height:520px){
+ .room-measure{font-size:12px;min-height:42px;padding:8px 5px;gap:4px}
+ .room-measure span{gap:4px}
+ .home-metrics{padding:9px;gap:7px}
+ .home-metrics span{font-size:11px}
 }
 
 
@@ -1435,6 +1784,96 @@ body[data-panel=workshop] #location{max-width:14em}
 @media (max-height:480px){.move-dialog footer{padding-top:8px}.dialog.move-dialog{gap:7px;padding:11px 17px}}
 
 
+/* The two pictures are never stretched to fit dissimilar projections. */
+.print-compare[hidden],.proof-tools button[hidden]{display:none!important}
+.proof-tools{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:9px}
+.proof-tools button.sub{min-height:36px;padding:6px 12px;font-size:13px;white-space:nowrap;flex-shrink:0}
+.proofs .framed-prints.two.align{position:relative;display:block;overflow:hidden;margin:auto;width:min(100%,calc(55vh * var(--ratio)));aspect-ratio:var(--ratio);background:#171311;border-radius:11px;isolation:isolate}
+.framed-prints.align figure,.print-compare,.print-compare .wipe{position:absolute;inset:0;display:block;touch-action:pan-y;width:100%;height:100%;margin:0}
+.framed-prints.align figure:first-child{z-index:1;clip-path:inset(0 calc(100% - var(--edge,50%)) 0 0)}
+.framed-prints.align img{display:block;width:100%;height:100%;max-height:none;border-radius:0;pointer-events:none}
+.framed-prints.align figcaption{display:none}
+.print-compare{z-index:2}
+.print-compare .underlay{position:absolute;inset:10px 11px auto;display:flex;justify-content:space-between;font-size:12px}
+.print-compare span{padding:5px 10px;color:#fff5df;background:#221c159e;border:1px solid #fffff830;border-radius:18px}
+.print-compare i{position:absolute;left:clamp(1px,var(--edge,50%),calc(100% - 1px));bottom:0;top:0;width:2px;background:#fff9e6;box-shadow:0 0 6px #150d0880}
+.print-compare b{font:600 21px/1 system-ui;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border:1px solid #ffffffed;border-radius:28px;background:#2e221bb0;color:#fff9e6;white-space:nowrap;width:43px;height:43px;letter-spacing:-2px;box-shadow:0 2px 6px #100b0960}
+.proofs .print-compare input.wipe{appearance:none;opacity:0;cursor:ew-resize;border:0;padding:0;background:none;max-width:none}
+.print-compare:focus-within b{outline:2px solid #90fadc;outline-offset:3px}
+@media(max-width:670px){.proofs .print-actions button.sub{flex:auto;padding:6px 9px}.proofs .framed-prints.two.align{width:min(100%,calc(50vh * var(--ratio)))}}
+@media(max-height:490px){.proofs .framed-prints.two.align{width:min(100%,calc(47vh * var(--ratio)))}}
+
+
+/* The stamp, hanging print and swatches use the same screen-print inks. */
+button.postal-gift{width:100%;display:flex;min-height:97px;height:auto;justify-content:flex-start;gap:17px;align-items:center;padding:10px 15px;margin:12px 0;border:1px solid #fffde740;background:#fde3b30d;text-align:left}
+.postal-gift>span{flex:1;display:grid;gap:6px}
+.postal-gift canvas{height:77px;width:auto;box-shadow:0 3px 7px #0a08074f;transform:rotate(-4deg);border:3px solid #efe2c4}
+.postal-gift span span,.gift-card>span,.gift-preview div{display:flex;gap:3px;overflow:hidden;border-radius:4px;flex-shrink:0}
+.postal-gift i,.gift-card i,.gift-preview i,.dye-edition i{display:inline-block;width:18px;height:11px;background:var(--print)}
+.dialog.gifts{width:min(94vw,488px)}
+.dialog.gifts.full-gallery{width:min(94vw,756px)}
+.gift-preview{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
+.gift-preview canvas{height:min(39vh,430px);width:auto;max-width:90%;margin:8px auto;border:1.5vh solid #fff8e5;box-shadow:0 0 0 4px #b9975c,0 8px 17px #15110f91}
+.gift-preview i{width:36px;height:15px}
+.gift-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.gift-wall .gift-card{background:#ffffff0a;border:1px solid #fff4da26;flex-direction:column;gap:9px;padding:15px 10px;min-width:0;min-height:154px;height:auto;font-size:14px;justify-content:center}
+.gift-card.unopened{color:#d2c8b6;font-size:12px;border-style:dashed}
+.gift-card canvas{width:88px;max-width:100%;height:auto;border:4px solid #f5e4c2;box-shadow:0 4px 8px #1a141058}
+.gift-card:not(.unopened)>span{width:min(100%,100px)}
+.gift-card i{flex:1;height:9px}
+.dye-edition{display:grid;grid-template-columns:auto repeat(5,38px);align-items:center;gap:3px;margin-bottom:3px}
+.dye-edition span{font-size:13px;white-space:nowrap}
+.dye-edition button{display:flex;align-items:center;justify-content:center;padding:2px;border:1px solid transparent;width:38px;height:38px;border-radius:99px;min-height:0}
+.dye-edition i{width:30px;height:30px;border-radius:99px;box-shadow:inset 0 0 0 1px #fff3de40}
+.dye-edition .on{border-color:#b3f7dc}
+@media(max-width:580px){.gift-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.gift-wall .gift-card{padding:10px 7px;min-height:144px;font-size:13px}}
+@media(max-width:350px){.gift-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.dye-edition{grid-template-columns:auto repeat(5,32px);gap:2px}.dye-edition button{width:32px;height:32px}}
+
+
+.sofa-measure{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.sofa-measure button.sub{padding:7px 10px;font-size:13px;min-height:38px}
+.section-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.section-plans button{flex-direction:column;min-width:0;height:80px;font-size:13px;padding:6px;gap:7px;border:1px solid #fff3dd32;background:#fae8d407}
+.section-plans button.on{border-color:#9eeccb;background:#9eeccb14;color:#9eeccb}
+.seat-sketch{display:flex;gap:1px;align-items:flex-start;color:inherit;width:67px;height:35px}
+.seat-sketch>i{display:block;flex:1;position:relative;width:20px;height:20px;border:1.5px solid currentColor;border-top:4px solid currentColor;border-radius:4px;background:#a59a882b}
+.seat-sketch.left>i:first-child,.seat-sketch.right>i:last-child{height:35px}
+.seat-sketch.corner.left>i:first-child{border-left:4px solid currentColor}
+.seat-sketch.corner.right>i:last-child{border-right:4px solid currentColor}
+.seat-sketch.corner.left>i:first-child:after,.seat-sketch.corner.right>i:last-child:after{content:"";position:absolute;top:49%;left:0;right:0;height:1px;background:currentColor}
+.section-warning{margin-top:10px;color:#ffc09b;font-size:14px}
+.panel .tabs.wrap.piece-row{display:flex;flex-wrap:wrap}
+.panel .tabs.wrap.piece-row button{padding:7px 9px;flex:1;white-space:nowrap;min-height:39px}
+
+
+.adjust-opening.glass{position:fixed;display:flex;align-items:center;z-index:7;right:var(--gRight,18px);bottom:calc(var(--gBottom,16px) + 82px);border-radius:24px;gap:6px;pointer-events:auto;padding:4px 6px 4px 17px;box-shadow:0 4px 24px #271b122b}
+.adjust-opening label{display:flex;align-items:center;gap:10px;font-weight:500;font-size:14px;white-space:nowrap;line-height:1.3}
+.adjust-opening input{width:clamp(145px,17vw,256px);height:40px;accent-color:#a4efd4;cursor:ew-resize;touch-action:none}
+.adjust-opening output{width:44px;font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+.adjust-opening button{min-height:40px;min-width:40px}
+@media(max-width:570px) and (orientation:portrait){.adjust-opening.glass{bottom:calc(var(--gBottom) + 185px);right:50%;transform:translateX(50%)}.adjust-opening input{width:clamp(112px,40vw,200px)}}
+@media(max-height:470px){.adjust-opening.glass{bottom:calc(var(--gBottom) + 63px);right:calc(12px + env(safe-area-inset-right,0px));gap:0}.adjust-opening input{width:166px}}
+
+.supper-bar{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;position:absolute;right:var(--gRight);bottom:calc(var(--gBottom) + var(--control) + 25px);border-radius:16px;padding:7px;max-width:calc(100vw - var(--gLeft) - var(--gRight));pointer-events:auto}
+.supper-bar>strong{font-weight:600;padding:0 10px;font-size:14px;white-space:nowrap}
+.supper-bar>button{font-size:14px;padding:.51em .91em}
+@media(max-width:536px){.supper-bar{gap:2px}.supper-bar>strong{padding:0 5px;font-size:13px}.supper-bar>button{font-size:13px;padding:.4em .643em}}
+@media(max-width:402px){.supper-bar>button svg{display:none}}
+@media(max-width:314px){.supper-bar>strong{display:none}}
+.dialog.salts{width:min(92vw,474px)}
+.bath-blends{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px}
+.bath-blends button{height:68px;background:rgba(255,255,255,.061);border:1px solid var(--rim);position:relative}
+.bath-blends button:before{content:"";width:17px;height:17px;background:var(--petal);border-radius:70% 30%;transform:rotate(-16deg);box-shadow:inset 1px 2px 4px #fff5}
+.bath-blends button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+.bath-blends button svg{position:absolute;right:6px;top:6px;width:14px;height:14px}
+
+.wardrobe-sets{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));margin:.45rem 0}
+.wardrobe-sets button{min-height:64px;gap:10px;background:rgba(246,232,206,.083);font-size:14px;font-weight:500}
+.wardrobe-sets svg{height:34px;width:32px;padding-bottom:3px;border-bottom:6px solid var(--hem);color:var(--cloth);fill:var(--cloth);stroke:#fff5db;stroke-width:.85px}
+.wardrobe-sets button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.6px var(--mint)}
+@media(max-width:369px){.wardrobe-sets{gap:5px}.wardrobe-sets button{padding:6px 3px;gap:5px;font-size:13px}.wardrobe-sets svg{width:26px}}
+
+
 
 .dialog.paint-desk{
  width:min(96vw,1020px);max-width:calc(100% - var(--gLeft) - var(--gRight));height:min(93vh,795px);height:min(93dvh,795px);
@@ -1519,17 +1958,32 @@ canvas.paint-here{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
 }
 
 
+.edit-head .product.mounted-sample{position:relative;overflow:hidden}
+.edit-head .mounted-sample img{border-width:1px;padding:1px}
 .ink-sample{position:absolute;inset:6%;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .ink-sample img{max-width:96%;max-height:97%;width:auto;height:auto;border:4px solid var(--tone);box-sizing:border-box;
  padding:var(--size);background:var(--margin);box-shadow:0 2px 4px #45231267,1px 5px 12px #704c3861;object-fit:contain}
 
+
+.folio-picks{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+.folio-picks .listbox{min-width:0}
+.folio-picks select{height:40px;line-height:1.2}
+.folio-picks .square{min-width:40px;min-height:40px}
+
+
+@media (orientation:portrait) and (max-width:900px) and (min-height:658px){
+ /* Keep a tall artwork clear of the bottom sheet while changing editions. */
+ [data-panel=design]:has(.folio-picks) .panel.design{max-height:clamp(294px,42%,490px)}
+ [data-panel=design]:has(.folio-picks) .editbox.alongside{bottom:calc(clamp(294px,42%,490px) + var(--gBottom) + 12px)}
+}
+
 </style><main id="world"><canvas id="view" tabindex="0" aria-label="第一人称住宅"></canvas></main>
 <div id="hud"></div><div id="layer"></div><div id="modals"></div><div id="message" role="status"></div>
-<script>window.__POCKET__={"files":[["house-179888f1d641.js",2871543,"179888f1d6411dedb3c8234cc23ced827075ed3e3c915ed78dd1253750cfb77c"],["home-180.png",5460,"3d97785a5802419446dc093c3b89ead663ff411b466b02a4244b622cc7db587e"],["home-192.png",6032,"55f468cc90bbddf6e38e05085a98b7bbb7dacef605d3ac30d7142dcb6486243e"],["home-512.png",21606,"7118d08e7740e98cf784b5c914bf3e79b7b0aa049a256f1ddb9f85e312447d60"],["house.webmanifest",394,"d39b93e75af5793b97dcf0efb4c3180242973ccd5c8435d02df0e823085820b8"],["credits.txt",35547,"685a9f12cd2513235f66537e191a0101ea46580354ec06bb6beace497d7c8aa8"],["maps/brick-n.webp",105966,"23b95406aabee622b1be8b39501d895cdc7ca78f40979c6734828c6fdae5abcd"],["maps/brick.webp",328090,"18bf47cae04b8141226655fe23b937e3b8eee1e5e143344a8c7de7f6f1f3a8ba"],["maps/concrete-n.webp",68730,"b347b6e71a620324c3858575e2e31be3d837ad5d04c94caf7b1f489fde0cfdf0"],["maps/concrete.webp",130342,"152e84113b22bdf430730b969bb735160289b6165239430ceb3eca904d8fd63b"],["maps/grass-n.webp",159392,"69a9a8693f873d62bda6bed06f2fcaf2b3ebd9870410d51e58ea9f88245d62d8"],["maps/grass.webp",600042,"b7aa11ce0c3c19d417262067d94c17608f528495e2e617064b945d8aa6255044"],["maps/leather-n.webp",401838,"8948079ae6c68b8092ff6b2aee328fc636390bb167d0aa9d816a78a7bb1e7555"],["maps/leather.webp",440806,"6caae470909dd03a91afdf2a329ac5bd376e43a3f697791b0abf6429455156f0"],["maps/linen-n.webp",562588,"67a7563155cdf720153d9564f962c3641d5ab64bce8785918ddc1bbea8f9cf58"],["maps/linen.webp",602088,"278ac8c8d698ef4bb48f339a937acca7f236deb73b55a5c436621faf613dd9b6"],["maps/marble-n.webp",180780,"3ef8a7f141ac3ecbf8d2119f1f951734f69503099eca87ecf6990f3c9178eff9"],["maps/marble.webp",455524,"35836475ec12746f613e40673be2f6629f0a817b5ce68bcee38830591f97e884"],["maps/oak-n.webp",189108,"2781a841b1bcf3d237add8359666006c6e97e0499188ab7b94703f416bcba3f5"],["maps/oak.webp",1244040,"05728e5a8e6c30af5ecf1503134a3dd94313cb72a0be284a29cecc84aef27042"],["maps/parquet-n.webp",234420,"bb29958c9bf323418662ec91a5fce4cd83827cac5e0272bcb7f63b131ca729fd"],["maps/parquet.webp",1484012,"09d458a334bf28e43a5340bef85b8d5a721cf1e32d0463f4f84c4fea025a5bed"],["maps/planks-n.webp",226186,"e5ec2049ba1754597b8def54c25d314ee9c8db2ad93934b50e21087ef9e9a65f"],["maps/planks.webp",1643744,"237dd5155cbcc06268908bf9ee9df42819bab050e9768ebe911e343c7d24943d"],["maps/plaster-n.webp",100688,"55d348f09916f559b5abfa64a10a0eb4c2355ec682c6bf235d6a00af2d383a96"],["maps/plaster.webp",243530,"31c736701d380bf6de5898470611881429626b6d0919f7b5d17bec23f783a28e"],["maps/rattan-n.webp",71608,"046e5f936cb3166d5e694ec60788d6e6ade594962275d326ffb71e1995bf8d9b"],["maps/rattan.webp",265300,"ca6b7e6eb66b77bf7342298b69146b341c1f45a03f19baa6a80ff22156fd00bb"],["maps/slate-n.webp",82826,"b711880f4ac1933b19fd8dab2b9814994703061385d292966998639d61119261"],["maps/slate.webp",289936,"5c60b91570ffe1c8d28e88f3ecd277267c84988323e4526ebf44c5b5d24a8b48"],["maps/tiles-n.webp",17402,"13741f16ade930e000de2ce73e64238d096eed307ab100b45b94f1a7bf148f22"],["maps/tiles.webp",62532,"cc74e211f5d26f166e1652adfb03ee1eb2d4203ae1c4144133f90da7d83b746e"],["maps/velvet-n.webp",336638,"b90f2327935ecde82fd9ffb162b45219c0ea79097cd7742611c3e6bea91740a2"],["maps/velvet.webp",370546,"b3c80b9431f0e7e934fddf4490c27c00ec712e71eb6d2c76f3ac1291e5036579"],["maps/walnut-n.webp",176668,"ad7683c726b037a0e5f31e41f482ea04dce712bd371c0fc2f799892db1ef5a4a"],["maps/walnut.webp",593878,"ed0981008d09b4b291ecfd9417ee9263149ed7004d0c79ab0d5360d499b7d475"],["maps/wool-n.webp",158870,"b0bc055e0068caca1f67eeb689d07e1c0fd18bbd09c98d184c8de5cbfff290c5"],["maps/wool.webp",407894,"11884d8258742fa5aeebb199d955c975862297c3aff0183b154051cb7c199a3d"],["atelier/ArmChair_01.glb",478956,"29d7acf3b401b35f0133ee36a2bc9b13025319f83d5eba40a36f4a60852f15c5"],["atelier/Chandelier_02.glb",524736,"7cf1d6b7c5df5c3d096d019023530e7a50f54eafac228d0f78db301ec3086eb2"],["atelier/ClassicConsole_01.glb",425968,"6c4b15c385b0866220360ab87e90aea0963d85a16e5b12e379382f11c492ec46"],["atelier/ClassicNightstand_01.glb",223524,"9ffc2fbab401742303e58a676061783b6e7afcc4066e52d62e35e8ee2ff81b1f"],["atelier/GothicBed_01.glb",927680,"3d962a774a9e244eb980f9cdea511f95c848dd759a2d957ab114ca08e05bb15d"],["atelier/GreenChair_01.glb",351212,"57277d63da1855a3e6ee756f0ee2ef776b5277f172152aaec452e9e3475bd1e6"],["atelier/Rockingchair_01.glb",865488,"101b70aaa05f20463ebf1176aee77b3e91d37582297b34b9ed9831283c8f9c56"],["atelier/Sofa_01.glb",1077096,"6f3b52e0893ef172775f8c697580b8f86b89a9eac84224bf8e2ef3db4c7544f2"],["atelier/alarm_clock_01.glb",305620,"9bacefe7cb7f22abe7cbcac242bf9a4921d57d94868dfa18abfa9a3830695b54"],["atelier/anthurium_botany_01.glb",528248,"16f4749eb75f93ecafc6056e71cf22ed1ccba0fa22f5700da84ddc8a548ab56f"],["atelier/antique_ceramic_vase_01.glb",249240,"158ddc0f18c5d6d76e0dc7ea4a5564cea6c09080781e65c7243aec20a70356c5"],["atelier/bar_chair_round_01.glb",520208,"2ae898d8386f2d0d271308681a2cf7538a82d826de410a3f638fb48b2cdc2cec"],["atelier/barrel_stove.glb",509656,"802edf861afe6d85fbd60277388a3fe2c2cb43d383d96c9986a3c8ab26868eb9"],["atelier/binder_notebook.glb",350872,"24b7c6407c1e89d5f4c782894dd9db98285c5e90f304f83ffa166ec9e44e4e5f"],["atelier/book_encyclopedia_set_01.glb",556544,"613f07fffee2c7a20677ec464f5e61d909d9a55807b6722354999069e38cf76a"],["atelier/brass_candleholders.glb",1871680,"2caba964196d86810a5287bf9ecd150e52eea7a3243055851ec5988a36476fe5"],["atelier/brass_pan_01.glb",281912,"b49d7532bd36233d1774919b1286e81a7ccb3880769c4b7a2106ff13956e2c93"],["atelier/brass_pot_01.glb",275636,"7f54809961d2eed5d8ef18ff07b56d040eea95d8b0f2b241d751d2151d6111d2"],["atelier/bronze_whale_statue.glb",404240,"a69666779ebc0b27efba7a8a1a9f85a9d0b6eaa873e8ba92f33a5173998eb098"],["atelier/calathea_orbifolia_01.glb",292008,"c367fab859c03f997c4bfb2f7093498432215cab50425fd9a119d72fc98d9179"],["atelier/carrot_cake.glb",788960,"9ba867fc9c9fd5ffa2cd7a30261acbb3ecd9283caf9a77b40a8d0ed04ca6d378"],["atelier/carved_wooden_plate.glb",267176,"cbb0401c6ef68385fa990c32987bd8ad78b4b2af1743bcd46f8207347ffd58eb"],["atelier/ceramic_pot.glb",331788,"bd4f49b5a0a2100fb57c9efbcca569cb33dad1622d7292e7f6764972957ef6db"],["atelier/ceramic_vase_01.glb",106788,"a12b7e2380ca76e3b5c29fb6e91e89e0099478bb6972f5d073852fa6068c6fdc"],["atelier/ceramic_vase_02.glb",321056,"4b7fa19af5b8fde0e6745b7a53df36f99ebe8db43b52a3090c5a1046c51dedd2"],["atelier/ceramic_vase_03.glb",373740,"00e4e03864bab4269e5122e86497e243cbec720b7368277b7e6f567b98a2096c"],["atelier/chinese_armchair.glb",682724,"9514c5eacdaf2e9d91626f79052427abd9ed0e34e5c9fbe6962ff119b26397c9"],["atelier/chinese_cabinet.glb",991848,"965a6fc6b0e3f5737eefbebbe2d2caf969362c55ec077af1cdf15ec76d9ceaa0"],["atelier/chinese_chandelier.glb",424504,"3a4dad5ed895f5f605e836dc2fa0d9e2d501ad5600ab2bddd185aa608f463307"],["atelier/chinese_commode.glb",321944,"123dc58a698704f423881a50b3f8f9bf8a693f53fe3d85fb22ddb1c2dc45cc98"],["atelier/chinese_console_table.glb",574552,"e30e2ee986cf6800eb6e772c737868703b90cc0b9815774ce413b8134b113bbb"],["atelier/chinese_screen_panels.glb",941668,"cb2f361191897f46d0ba55bf6ada89261379ca83f579dd59c58e842e12cc0d3b"],["atelier/chinese_sofa.glb",868332,"6c88e31428c7abf4f7d289805b3ed7b3afe574730c8da0b8878de2781c0d8da6"],["atelier/chinese_stool.glb",272712,"c3967277559cb518987869ab1e2e0699a92c6574327afaa3ad057ca5a3b6ceec"],["atelier/chinese_tea_table.glb",661948,"4554f4816da422c22c9371852cc19950933a2e084d3e7ae5c39439fc5e9c3085"],["atelier/coffee_table_round_01.glb",662388,"bf8efce3b11425f6d06e330d4a2a814b5a6174a241cbcf0eaee1c9bf553403ca"],["atelier/concrete_cat_statue.glb",807460,"05184df371ef2dabeb5a4a216480f0c74874246c8b2a948a7dda81c263fcf316"],["atelier/dining_chair_02.glb",334696,"2d9b5a13e19f0464e8ee3da5b787d9925161fef3cfc55d6baf3846b43ceef306"],["atelier/dining_table.glb",502544,"c0442a4ed6561dc0d391ff78cae9bee38f5e534fc3e34c7505fae6ea47f6a4a6"],["atelier/drawer_cabinet.glb",354872,"b914f602cfed2b5078cda1ed67496fe74b7ba25c5df26b4bbd80d364d874f049"],["atelier/electric_stove.glb",362040,"d994229f620e6aa048cd29529f8692bc08d65b0d420aad6a925055efb663147e"],["atelier/fancy_picture_frame_01.glb",791632,"0e1bdfd22815ffbdb1c46ec9f54eed2bcae3972db8c343ddd7014bf0c22461b8"],["atelier/fancy_picture_frame_02.glb",1199300,"de861a931772ea5b8e870d056e32f2539baa05af9f3a88b251b61332199c660c"],["atelier/fern_02.glb",442740,"14e00b451e5770da915290eb03bfb23b55e14166fdd0ae5c393182dcfbba8927"],["atelier/food_apple_01.glb",279240,"3879844e0eeb5144780471122943c670a8accb1fe29b425ee04ac42e3b431f6b"],["atelier/food_avocado_01.glb",341312,"df8a6dfba152124169cb7959adf2a3e389c0edd909622b28488c43e55f55cba5"],["atelier/food_lime_01.glb",349456,"e1fb25c23692c4f9876bf3f2ce38ff56da649a9fb7acb1644ff2f3979bf3ec9e"],["atelier/gamepad.glb",202564,"1e853eb48857d438e1bd1c06b945c6219970e1099a30ddbc50e4d67e64cc2bc0"],["atelier/hanging_picture_frame_01.glb",187296,"86ace5225f107791711db001bacfd5fbc40195bfebf50e7d617935cc9e98e59d"],["atelier/hanging_picture_frame_02.glb",330620,"4c23dc6ef599dffd0bd54c2c611b08439789ca68eb66333bbc96f583b36df862"],["atelier/hanging_picture_frame_03.glb",426224,"547c3a7f4a90834f311260730f4e5b41e528adb1c90f76f53626534ad06df6ab"],["atelier/horse_statue_01.glb",435460,"90cd6484da38e5e8a4a3a07dbd0b7cb9bd55013674cf68225640e5015d44fc46"],["atelier/lantern_chandelier_01.glb",597940,"228172a18fbd4b6c86453b2e429d1efb34a8b88763b4173f94e9d794a09c4bd1"],["atelier/mantel_clock_01.glb",435500,"f8077043e925d8f299423011b5aeff753cfddb1222186f069dc0362cb503476b"],["atelier/marble_bust_01.glb",414248,"03ef313d67a5449c63c6f310819d107610c4e5131c266b81da782964117918ff"],["atelier/mid_century_lounge_chair.glb",1122164,"15f13575d411d5a246d1c506cb2e98828fd5ae91bdb4e13f7938aba900a84093"],["atelier/modern_arm_chair_01.glb",922332,"55a807f8d32ff81813b0d30769fe0ad0cbdcf15a6fd086aa00f32f937b324b5b"],["atelier/modern_ceiling_lamp_01.glb",182008,"d85d3deeb5bc0db26fd143a95ec8929c55c4647cb650821c84f6b72ab1523519"],["atelier/modern_coffee_table_01.glb",766184,"d81f88e45141a5c90743c4a7f8595c61eb6b04c982d10ed551f4ee120e8ea547"],["atelier/modern_coffee_table_02.glb",567132,"2c1287c5cf5079568432b58a27b38260ea550713e4c59342af43bc4af2a522b5"],["atelier/modern_wooden_cabinet.glb",1619160,"f965af220df9397189a43807e48e5c2171d2a31c96148d449f74588c6a289167"],["atelier/outdoor_table_chair_set_01.glb",466696,"374a8a40b58d07c02281aa2c9463658ca09a4a3faf3f9086b35f09a08480dfa8"],["atelier/pachira_aquatica_01.glb",878504,"3607f66501697ed53d57362f017d969ca5ed3649bcff2effa1a2e0d15ee06bdb"],["atelier/pot_enamel_01.glb",290572,"833d942e6e7d98ae4a210cae23bb3417ea2557749b14c1f92a69a3ba90b50956"],["atelier/potted_plant_01.glb",901576,"a5fc483447c0e112d4aaba6cdd97881b7e025ea7e5edcf2044f5aabfb8c557ba"],["atelier/potted_plant_02.glb",835040,"b235fdb55d2dd2d55aaf14b83301afb324204092d53db62459a39ee751234070"],["atelier/potted_plant_04.glb",327156,"cc8df0ded2a1e20bc198b4eebc43032fc014e074d2c5a5f22f70c90088a0244c"],["atelier/round_wooden_table_01.glb",223540,"6e9752124550aa20f4922a86d73f75df7d45d613c02de0ec593cfff854398a38"],["atelier/side_table_01.glb",267200,"bc686c0d414b12cf8599ec02e44dc13fae877a9aceaa8c9ddf18ac6fcdd76bd9"],["atelier/sofa_02.glb",580432,"a9d6c7c4062c1c1040fc752f4c4a5ece3b457dc79b5887149f0424b7ac9bcc6d"],["atelier/sofa_03.glb",1035120,"70eece0b6b6b8efff108ff28a82705222ae126a92e2b57a074af04de7a508aa1"],["atelier/standing_picture_frame_01.glb",259580,"1f23ecce896e4cf91fc38d4e3f067bdebd534efb4f83eb12c103fc9052d95fba"],["atelier/standing_picture_frame_02.glb",349140,"fba63230bb4f6be63c2cb970e7276b4826c2ba98921b8395c6cccc3075de17ce"],["atelier/tea_set_01.glb",352164,"d5830b62e294aaabd1c09dd6fcbe3e3d6c36bad623b056ea780782c5c2e1ef5f"],["atelier/throw_pillows_01.glb",699360,"8227fb93651a78b92da4c8ce5f0caf451c1ad2f22af19236c2357f000efe1a31"],["atelier/vintage_day_bed.glb",556604,"8bc68ce332441e192ca6a3c4c2239fd3ffa78d2e245ab66795fa6d562cac0f8f"],["atelier/vintage_electric_kettle.glb",554892,"263cf1b185211da996131a4ff887a80997dbad82d2004140e8511d4c9ac9649b"],["atelier/vintage_microwave.glb",299248,"68d923c4f45992149dfe48a8b865088d6b6e2271abfeefe9f37379450ea65a53"],["atelier/vintage_oil_lamp.glb",383032,"1ebf34c9c2ca1a8fe764edbee274264658020ff79750d32f7520dbbc5ff46e08"],["atelier/wall_clock.glb",209260,"7012f1bd1dca9b222d7dd3d5ec6e44af0bf13c79a135871ad91492a64c8c6465"],["atelier/wicker_basket_01.glb",490080,"689b1ac1d4511db6bcead1610e00d7db2aef79cb0e1074b2471ab7c27eaabe73"],["atelier/wicker_basket_02.glb",605604,"386ee11cf80ef20b9a99b70eaf0c819aea88cba15df04f1dcdf79cade803c41c"],["atelier/wooden_bowl_01.glb",405196,"679a2a8d5c91aa1e9fddc46cac90abc3a707118f082172704e16969edc764ab0"],["atelier/wooden_candlestick.glb",449888,"3a2ee4668488c127c85f7843d7c6db918e2c02783e7ee32baf5a3e2f20f19167"],["atelier/wooden_cutting_board.glb",342764,"4a23e727c4ef53cf08995784bfd45df357baec7be51557fa6fcef430d65fc905"],["atelier/wooden_display_shelves_01.glb",211604,"c64e29ba5da8b3cd72065cb72c8633fbf19049587eacb6bf38f2f0f4ecd8e00d"],["atelier/wooden_spoon.glb",375420,"6a72696ac7df5c3aa89af7a205740fedb379ae852553ac7bdbf62d8645326be8"],["atelier/wooden_stool_01.glb",575208,"d033fbcc16bbf1ef9ddba2b5230b1c71c5b7df1e58b1c4a3e48f3b8bfae436ec"],["thumbs/0-0.webp",112022,"0b46cc9aa8ae5909f6b5c689e469212d8235d01b158fae68fc2c812ca2ceba38"],["thumbs/0-1.webp",120410,"265a6bc33d51b9d2e13337a756d904d7845cc579cc88f9e7770da61a66f26642"],["thumbs/0-2.webp",104392,"713747b132119881b5da0ff14a4e6b86cd8af39843cde43ead11bb17681ccd5c"],["thumbs/0-3.webp",109784,"3b16e4a40fbc0046e23d1bc5d5cca0f2a953d889c8198cf058d602be29794180"],["thumbs/0-4.webp",106958,"78e71b621bb19e91c7a8ef8a1c44d2a8ca5f698218c8667fa68251c050ce79c0"],["thumbs/0-5.webp",122362,"cfb8b0e551e2d555369c82f2a62c6e1d29a490399a04ba3c2a9357a426d11ebc"],["thumbs/0-6.webp",51338,"88ac94293926bb61245a410a790d86f26c4b3e01efa0d22bcf4d5b25a52d017e"],["thumbs/1-0.webp",101690,"773d9c82d11ce43d32fa25970a7322679cf41c716f2886cc333c399ce83632ae"],["thumbs/1-1.webp",106298,"5958ba0547007098f6690b862cff9eff88554befa8427e4a456a483558680d16"],["thumbs/1-2.webp",111180,"7e62980f04e6a5ac8bf8ad2ae25e90fa0b759b31f96f16bec14de34b1766cccb"],["thumbs/1-3.webp",87946,"d430bb2b054248da9ec283f70f823622f90d4211f86d52e76985a66cd268420e"],["thumbs/1-4.webp",85844,"e274cbb395d44bb621200df5f87d91fc9d22a1ddaaa2319033f9e3094839a98b"],["thumbs/1-5.webp",111426,"47c10ffee27da1d321f4e028338ebfb0c6f716b7af7c51288c06654bbb438744"],["thumbs/1-6.webp",105882,"3ed3c6535c2a396dd228c1e4b737dfb4d5cf0ad27f70bdce1257b8880810de61"],["thumbs/1-7.webp",108054,"c75f917ea694c2025d23102be7a05f64047aa3c286167e91e0d89ab858d6e513"],["thumbs/1-8.webp",109480,"2f14972e1669da2a2b8fffc140f4df377f935b775cbdb539dde945251675b195"],["thumbs/1-9.webp",75272,"e4f8e774e95994fdab274ef34ec983da2edffc7bdb6ae70ac1f39b770b61c3d1"],["thumbs/10-0.webp",45360,"5b0823d40f04e7521906e84210e0d5589f28b93311fe64227b911b520f697fd2"],["thumbs/10-1.webp",49668,"2385a3684ee315e0a133fded43e3e0266b48fb3de2f50400159bd75cbd5b38b0"],["thumbs/10-2.webp",17496,"7dc42405f519500d23e4262963eef3f9e7d16b8012943b1364369b5be8a5c4a6"],["thumbs/10-3.webp",74090,"4f447c6f8e4ec0567e8991f37c9405896309732818b05445013499176a60ce74"],["thumbs/10-4.webp",21198,"8539dd659accde6c7ab5ec486df25c402c24443900e9ac8762f9aac73647d915"],["thumbs/11-0.webp",111370,"6c26bf70547768f6b15aff13fad41416a6a516d26867cecda04d15a1f105a852"],["thumbs/11-1.webp",102712,"3a35a3a601de41b54a791905ef12ba8997e68ce7423568a04c256c6a419816c1"],["thumbs/11-2.webp",109518,"ee6d72745263591baa295731e369e2c7ebbed3f13026a7cbaea9a1997099409e"],["thumbs/11-3.webp",104676,"e83ada23a80c1c698ef8759cd53ded9df0024b2f39f9232fabb1609d21356d27"],["thumbs/11-4.webp",46202,"74f873162ada7bb21380a15890b9d8e44de79f9a7a84d7af71727a3eab438b6f"],["thumbs/12-0.webp",84822,"7d9dc6df7b360caf8842e676716dca486cf83b7af9b62c8485db7e18fbe69996"],["thumbs/13-0.webp",91326,"15d033c61104f3ef957777d7d21cc682f9bde1e5fbe69c78d4ed741520b48e4a"],["thumbs/14-0.webp",74246,"b13c7faf25f807e7bec8bce58037bba45cc2bcd1fd68371c3a9d6a661f603114"],["thumbs/15-0.webp",113880,"a070c07d7154ebc39d91173bfed3a76727d93b5734022f3ef5d74f0143642252"],["thumbs/16-0.webp",142702,"adb15084a8a729f1e78ef72785051ec59b673dff36d792e7813cbf965730d2aa"],["thumbs/2-0.webp",130814,"f0106aff948bce720f8d4786c106ee50ee94b1e8d0b2000a24295af1af85f507"],["thumbs/2-1.webp",115198,"b534eb20fc0bfc7a9fb9c89d6390c9b8fae1e9d20277984dbaffad3aa0fb15d3"],["thumbs/2-2.webp",106418,"aeb1d3fa7c5065286c81a13d3b39c7a63d0d0fce37b1396bc1adbcf28070b0a4"],["thumbs/2-3.webp",104202,"1d419b29d801548d876ebe617772484c3a9da5cac2f950c07f3a189ca7941999"],["thumbs/2-4.webp",119310,"0c09f49cc54f1f19c3f1980c6130846240a425b4fa86861f9f25cd59435758e0"],["thumbs/2-5.webp",139090,"86b92dbfc306c170d1b9e961c7a755487a836e412b6c6a0cd7ca40f26f937863"],["thumbs/2-6.webp",108778,"99d4825a5b8b52e4cfa9d4179c2636f0f902f00e31094ea767c2cecc46cd0fe2"],["thumbs/2-7.webp",90460,"fffba29a94d4415be1c34c01836ffdb40196d5815fabec39722e32bd0e73100b"],["thumbs/2-8.webp",111602,"aea33f72b25911bbc0793d3ba9fec7af325738f0cfa9eb54ceb7c3c7a8b012c9"],["thumbs/3-0.webp",125592,"b6dd1fe11330d16c54db2924ffde1d5862d10e17683b84fd9566047ac69f877a"],["thumbs/3-1.webp",125842,"546b4b4bbbb0297f1bb6b5fb1e16c0cb0c795d190b73f58d8dab6b95f0300b8f"],["thumbs/3-2.webp",125158,"1469dc48809b85a00f5163730e115785c2967f872cd9f3be6e1af4dce45be2a6"],["thumbs/3-3.webp",130404,"687cf54e6967f73de09863a9bd5a23d84c00a8c845c93e4f7cbc274ab92b503b"],["thumbs/3-4.webp",119512,"c963bb8c29a0ed5745bd7f6fee95d733273677cfdce754101e8ab980b53dad00"],["thumbs/3-5.webp",53308,"94f9ae8028428377deed7f5cccd84790d7a63e4651e216b3575398b830254bf4"],["thumbs/4-0.webp",90808,"f20529daf2cba95d1171454f08c76efd818d70beb5e1dd42c925c5fd7a48b77d"],["thumbs/4-1.webp",101652,"f295ef676abd0da5856b26092d53aa92e0053bfe871c4e6dae85ff9dfe912c84"],["thumbs/4-10.webp",101428,"08138c29ee00c8b1f9661312e411141b99ea8eb50b10c7dc19be37f7fbf61347"],["thumbs/4-11.webp",94408,"04fbf70fc3a55479c7680326e8a59ee038fe395eca0dd4b4883c72560bdee9f4"],["thumbs/4-2.webp",98396,"ead93b0f528ae9d5ce567c753d0df236d39fa0268f984febb5c658b84afca6d1"],["thumbs/4-3.webp",84806,"070c17516b866e9ac9b926eecaf7c0e0d2e4cc1379f288a381a4ce3754f12dc4"],["thumbs/4-4.webp",84724,"3b6e020800e6c5e2d5b38144b2e53bcb87875f639a7c8d9e0ef8b41713940a96"],["thumbs/4-5.webp",99392,"d137d266c5f4ded1a831adf66b957945a219896e811e267698ebd55df6df02ec"],["thumbs/4-6.webp",90012,"6b4b1b488824bd26220a2479ae0aa45cd4843a044ab05108e0a3131c2575ee0e"],["thumbs/4-7.webp",90714,"c5bfcdb1027c4fb7a1e225d17981e8fd3247c6a69e134568fc7f240f0d995d5a"],["thumbs/4-8.webp",87356,"5e5b08808109dd34d384cb9a6f7451b41c76ac14b18cdf03c8b089ff10e7b74e"],["thumbs/4-9.webp",95438,"6361984b72f7af110db9d17de8c56086b5160ccc4c5154f6477ed6cc6c12528b"],["thumbs/5-0.webp",81920,"39c7cdffe9198ee7a7a9342cc9c170463abb419a2990796db96a8b33d02d2bc2"],["thumbs/5-1.webp",84538,"eb0293a60b568ce38b68bf17ccc20a5dcf7d4c894072858fe7ff59ed5e6786e1"],["thumbs/5-2.webp",69258,"831ed2a3690509262b571eb6981d66f3dc92c5d3796f37aa80fe52370884f473"],["thumbs/5-3.webp",86482,"0763760407b4fd4297ec716e2b0ed9e747f72f5f94de4856491d04f9d4c7acad"],["thumbs/5-4.webp",89624,"6d1ac6d3d604e3c7571da1f93e1bf59b2faa126b4b4ecc3f8335a63e0c2de4cb"],["thumbs/5-5.webp",72948,"9d3ec62066b90913026022f6fe0a9dd1362cce7f7ba90512a80b50a1f295abdc"],["thumbs/5-6.webp",59160,"b9e1d3869bf672239246ff29290eb6691e684e5b16a0e2a46936a109960e903b"],["thumbs/5-7.webp",76200,"42bb90bba0daee89551346eef73baa7e2b1e530df539969e70504dede5dff163"],["thumbs/5-8.webp",42296,"f8a7c882d3e13fd91c044d8d14e9ee45046032d6afca63902167892e063c9793"],["thumbs/6-0.webp",71528,"2a32e6d944b987bb3749d33e5e37819b1499a5b1c2aebc2428556687cb09bc1d"],["thumbs/6-1.webp",70076,"91ea49db0aa1ecf83f2e15339a69c15628db7dbd9bed7f24bb9e3cf34f343089"],["thumbs/6-2.webp",73686,"f05aa03e19cd77e97c5ff6da892ddd233439426c63d84c7ba5c61440f1c86534"],["thumbs/6-3.webp",64518,"9039f96b5959279c8e52bb5824c2d30ab0155eac3747da166e6cad4d1657df93"],["thumbs/6-4.webp",30182,"237b34e24df800e30a83cb21c02be2879d206dae823ce4e067f95ec0fa59fb6d"],["thumbs/6-5.webp",18228,"de2e4d71aef2fbb36324f11942f52aa1a5057d82e4facbb2479587a3959c1f81"],["thumbs/7-0.webp",34000,"afcf2073feeefb2704e650247b63df695c331d00cc8a0a23190133813ed7e75d"],["thumbs/7-1.webp",30046,"1af86fe2ca729ff226898273f2e1c1ffea7cbaf5f347ec0e11fe1c2edaebc88c"],["thumbs/7-2.webp",54228,"8921d7a114ac8d6d1531f58e5b82f420410c045acdd804c342b6771da8a0b0a2"],["thumbs/7-3.webp",72628,"a765c3868ab47c43efd65b97de07e98317e59d809fd18c709867819c3e586ba0"],["thumbs/7-4.webp",59640,"4f099fe00da34cb7da55099b9122ba588e9a2ab5aab730c74e4672a4c89926ec"],["thumbs/7-5.webp",41978,"3cf12b107f3fd4942727739e53b6f45198e5987b3b22f1c8b406f61709579231"],["thumbs/7-6.webp",43886,"416d9da34435c9988eae5c6a3f12951fd40ae8f27561a9d500510ac00e044acb"],["thumbs/7-7.webp",32702,"fed529180e4a47102bc8ffa50fc3b57374c265024a4d2a53ee4af9ca62733d62"],["thumbs/7-8.webp",23328,"b34b4db3e846775405a707bf1f29809d6a795203317c06123727001d412bb322"],["thumbs/8-0.webp",114832,"04b00e24b841867cfaa8816c8a1b96ad052a7e45f145f500b165230f6883e50d"],["thumbs/8-1.webp",98238,"8289206a70be20322aaf1475baadc748e839063d8f58eff9b0fbe34e801b0c92"],["thumbs/8-2.webp",104842,"d4a5e6bd3f1218ad809a50a8072f1862f2a9fdf8f08c7ca9a1f0b1ceb42a82b7"],["thumbs/8-3.webp",59088,"f5bda083adbe0313e5941421c160abedaf07e234119a9b366cb5a0a330d6eca3"],["thumbs/8-4.webp",47942,"0f57b49f37bd21807e4565578f65c1c313616f051a6a12c3b6e165389505820f"],["thumbs/8-5.webp",103156,"068f3ffd19ff9a47dd91df0ac527f6edf764c26d6a1f675ddccdd496a27a5136"],["thumbs/8-6.webp",33144,"d980c75a8b4f31f8d6d40884444756281804851d7c8635d2ac5e275f2254c219"],["thumbs/9-0.webp",78500,"bdd09613f3147fdc9de0e04597f60a8a74c37517ed38ae7d1053f5965ed3e1ed"],["thumbs/9-1.webp",73906,"fd6f2982b768b142fe98052877a08877c968d32adfd7b712f33d2c256e646d64"],["thumbs/9-10.webp",110510,"f451589267d0e20c9d3ecee5d88aaf37ac03b33df389992c4ef3bd3bb484b06c"],["thumbs/9-11.webp",90066,"2a93562a65c759a22cee9398db44fdaf8536400dbe33ca1c11ebe3fdd575488d"],["thumbs/9-12.webp",107476,"a8a1fb31984fdbc967b5ce4bf80c74bdcff26bd4066bd326760f2b78eef3b8e4"],["thumbs/9-2.webp",81140,"f66055cba1db2ef82be95b05e895ffa2de1987e5a7b53194925bc7d491b88357"],["thumbs/9-3.webp",95700,"616307d6f5c1e015ced477f1f0728c23007f047d7e33ba2c82e69a26facc1081"],["thumbs/9-4.webp",96612,"aa1abce6b8d7bf93b92cbfb757d36ec8254bdfeec4f9c4c6ac7f646f7e312ff5"],["thumbs/9-5.webp",88224,"98cbec59c7e291a1f3cbe2b27f1340ee839d28e301218215f93c949326fb40c4"],["thumbs/9-6.webp",106944,"8ca4100d8550b46f2d37130ee43120ff7a31404b484b2b5798107bbdc66291e4"],["thumbs/9-7.webp",103692,"3019a5fb3599bf09be65fb2e789fe961b10a5a4b69a873490a44b7256f368093"],["thumbs/9-8.webp",102966,"100dc1e90dc548b8824c6e0af87dacbb29de0ee3ff6735ed87b81aebe3ab8fa0"],["thumbs/9-9.webp",105346,"f4bc8a3bea735977f559e188ad186ccc261c0c7a047acd3883d37bebf235ef8e"],["views/home-0.webp",62038,"4282603ef332360b40b5647b1813ead7c5046c77438f198248787fdd83cee28f"],["views/home-1.webp",68624,"cbfb6d654e1c190f077159f96e83b307871978eb95f19e569d29ce62eabf2022"],["views/home-10.webp",47174,"de541d239e676cc1f05cc03016ea8f37c4f332f6462e4cbe9354117d62f39efe"],["views/home-11.webp",69660,"c9273ac5e76354ea9b516b6d3c62113ae70a96f3ff6c9f3774cfccd50dd4ac27"],["views/home-12.webp",71094,"d9fdad5971c7e5614ccfb7541db7a98dce1b7af195ff6adb0246cef594f3ec6c"],["views/home-13.webp",68222,"1e0610738333ebc0337ef244aac17988e5aec2541c8d84ae44e550790f5f56b9"],["views/home-14.webp",73546,"b5c6b6061fe289a768361cbfe6fe32a14013083f856d5e0296da3da717ad816b"],["views/home-15.webp",61380,"78aee46300ed672ce3d79097664a10d234ddcd32e316f7b5987fbb64139c0d06"],["views/home-16.webp",55428,"9f30ae6d97415027bf723677e17707bce38bef0d8d36d6a2c3257f2ffe582177"],["views/home-17.webp",64088,"ab63461c0e8b1749fd538f2fb05a3686f82c9c7089cbf750436d7c3f21702a27"],["views/home-18.webp",71858,"0f0935976c66cdb50f95b7b81af02c0f87792b24e485b67da8374bd4bee28193"],["views/home-19.webp",66328,"d89f4e1d176d1083d499ca28c476f06cb1caa01abbc974203037b6c93c462c15"],["views/home-2.webp",86562,"26d4b7d096f1e0c62c9ac6df8a04eba97aa99a75fc3578866facc37342cc22bb"],["views/home-20.webp",59356,"f168fd841456b0889b4cf618a807ca9b421a35f3fe87b16f5e34e694cf655979"],["views/home-21.webp",84896,"56d700734dca4b0b1e9ce1450260a6e21c72b79f2ce344338b6950d1bb141b62"],["views/home-22.webp",75816,"c7bc00d2f1ec5f848f8f3b56c4f106baa74916e7c50e6be93b081eecf3d5f951"],["views/home-23.webp",68186,"39b994e71a4c7f5933673a0a9af2880a7a139ee614c215ab5fcace613b421566"],["views/home-3.webp",61262,"224855bca0436af2d5535cc510fecfcb3cd7f12cd2ad7d841c4bd7644000851c"],["views/home-4.webp",80230,"6c49a00ec73419d530abfb7d824d2f420d4ae3a30fcd5b9282d01f77e2f6b5bf"],["views/home-5.webp",51278,"880bd047a5f575dc5d94404f1acaf62b828af2e4902a4d9aec964e3e6c8b1a73"],["views/home-6.webp",56790,"fbb9f89a4675b38b81fefb4102eaa5e6d410c2ab3ae2288e7eac85da71664633"],["views/home-7.webp",62322,"034876622887dac7d980a80a07774e0a86d0e9380d9e2f0e4f7e8c5ebe1d967e"],["views/home-8.webp",66506,"02faba0e65bacc72f1d02278f387f05088915dd81c4a8f2d4d08584722abda5a"],["views/home-9.webp",63078,"ef89d8c08a62825ea326ae540d290ce6093c5760560b6b5fbe463173c468e3a1"],["views/style-0.webp",77596,"8228b07abc06c91d98f1b8da29f9f86529e144da20ad461b06dda67b2548fb93"],["views/style-1.webp",72784,"816bbb64231e7197e6c451c8e8c3a1c3071a6de0ca9a8429e24c595ef71454fb"],["views/style-10.webp",82792,"40f0a4337c859d24919a12543d52a49820aa695b237f3ffe463e836300b22e8b"],["views/style-11.webp",70836,"b572f285f7b71383b2fb810d0805c199bb098b8487bc9d37eb730425fb09fb00"],["views/style-12.webp",78806,"b0391a5c10894cb4a19e2a54e87cddb3442ff4c8913f1f5c0754bf431dfa6eba"],["views/style-13.webp",73224,"c322df7b7dd9716046c5910405768d87c0550377db1a28574c38ea4dc1ee56f8"],["views/style-14.webp",75582,"bc381a78339e7a4fec59c438d4e5b840e5172d254e1173caeec04b805cb0a42e"],["views/style-15.webp",69410,"5a20423f845eae2555a1f8881712d2a5c2f22bfff5e4de7f83251802eef5e3c6"],["views/style-2.webp",93986,"2cae8da8520c0475207d36583892583b97214d4a7d88911e59cd7730b8610e33"],["views/style-3.webp",80638,"faac4244a39827c015fa3aaf50481453328d944207910e840e9de6d32cb447a6"],["views/style-4.webp",80742,"f420c60311c15517873254a701fbab97dc9bc0b21262b3770036746779ba17d0"],["views/style-5.webp",70498,"a7a2e11e6c26f9d4144466b34b841da7861dd36562d138a366ca742fd0a44960"],["views/style-6.webp",69760,"6bbe071fc1bc744cf27dce2b0ba26d4e6790e7f8f838eb7dc4453862910d99ea"],["views/style-7.webp",71476,"df64ac74071d4ae66b7adefa7c82507f55243609f60a51761aedf4fc1d5032a1"],["views/style-8.webp",70670,"a9dad7ed3051dbfb97182a8a149d1ce1d466e7166e14aa732bb0793efbad10d8"],["views/style-9.webp",81074,"cb1b00d25c66b0c15df820a0e227f317731511716bd6f7e9a280d7911e87577b"]],"bytes":73433676,"network":"invite-v1","packs":[["arrival-716ec4c7bb85f47a.bin",3047448,"716ec4c7bb85f47a6b967112edf198cd26ec4f7332f642303f5e0ffae92b8414",0,["maps/planks.webp","maps/leather.webp","maps/velvet-n.webp","maps/plaster.webp","maps/marble-n.webp","maps/concrete.webp","maps/rattan-n.webp"]],["arrival-2e599b81556a9955.bin",3074916,"2e599b81556a9955f59319b69b69bbd1382783bf430bd8c435bbca6d081f3d67",0,["maps/parquet.webp","maps/marble.webp","maps/velvet.webp","maps/rattan.webp","maps/oak-n.webp","maps/wool-n.webp","maps/slate-n.webp","maps/concrete-n.webp"]],["arrival-800397a919da781c.bin",3077988,"800397a919da781cf6732d647ac889dfaf7238c95159d2d7ebf65f734e87e100",0,["maps/oak.webp","maps/linen-n.webp","maps/leather-n.webp","maps/slate.webp","maps/parquet-n.webp","maps/walnut-n.webp","maps/brick-n.webp","maps/tiles.webp"]],["arrival-2f42546546998a19.bin",3035660,"2f42546546998a197b464dabce2fef1ebe46bcfcbfd6ad07b76668e3de184f92",0,["maps/linen.webp","maps/grass.webp","maps/walnut.webp","maps/wool.webp","maps/brick.webp","maps/planks-n.webp","maps/grass-n.webp","maps/plaster-n.webp","maps/tiles-n.webp"]],["arrival-50bf2d63a64752b3.bin",2575547,"50bf2d63a64752b3f5707253d2062c07ff87d71a5778086b2e5eafdc5385b838",1,["atelier/modern_wooden_cabinet.glb","atelier/vintage_electric_kettle.glb","atelier/potted_plant_04.glb","atelier/side_table_01.glb"]],["arrival-9ef7234eb576b308.bin",2648094,"9ef7234eb576b308797c0781b39846f6ee6c8b5e8049cb2476065a347ca182ea",1,["atelier/fancy_picture_frame_02.glb","atelier/wicker_basket_02.glb","atelier/binder_notebook.glb","atelier/hanging_picture_frame_02.glb","atelier/food_apple_01.glb"]],["arrival-3cd05ace9bd8a815.bin",2772762,"3cd05ace9bd8a815503d6d8447a94fab841fa4bf35f1aead221a2f5310716780",1,["atelier/potted_plant_01.glb","atelier/carrot_cake.glb","atelier/GreenChair_01.glb","atelier/food_lime_01.glb","atelier/ceramic_vase_02.glb","atelier/wall_clock.glb"]],["arrival-286a408c86ce4938.bin",2795777,"286a408c86ce49384c943af8630e2d527f4061d4da39d43f809edc8e9902794a",1,["atelier/pachira_aquatica_01.glb","atelier/fancy_picture_frame_01.glb","atelier/bronze_whale_statue.glb","atelier/standing_picture_frame_02.glb","atelier/pot_enamel_01.glb","atelier/modern_ceiling_lamp_01.glb"]],["arrival-1e69783d5b39b43c.bin",2609062,"1e69783d5b39b43c16dd1f017ab101ec65757629b43163fcadb3595b5331b807",1,["atelier/potted_plant_02.glb","atelier/concrete_cat_statue.glb","atelier/mantel_clock_01.glb","atelier/wooden_cutting_board.glb","atelier/alarm_clock_01.glb","atelier/ceramic_vase_01.glb"]]],"cache":"qingchuang-pad-0004a213375b1ee32e"};(function(){
+<script>window.__POCKET__={"files":[["house-bf24e6dc6ede.js",3892929,"bf24e6dc6ededfaca1573e73a6059b76c81a8c61fc375d09fa91bb33440ce769"],["home-180.png",5460,"3d97785a5802419446dc093c3b89ead663ff411b466b02a4244b622cc7db587e"],["home-192.png",6032,"55f468cc90bbddf6e38e05085a98b7bbb7dacef605d3ac30d7142dcb6486243e"],["home-512.png",21606,"7118d08e7740e98cf784b5c914bf3e79b7b0aa049a256f1ddb9f85e312447d60"],["house.webmanifest",394,"d39b93e75af5793b97dcf0efb4c3180242973ccd5c8435d02df0e823085820b8"],["credits.txt",35959,"007a037a6bacc9efa7ee759076abad947279a02637ed43cdd0c778c10663915a"],["maps/brick-n.webp",105966,"23b95406aabee622b1be8b39501d895cdc7ca78f40979c6734828c6fdae5abcd"],["maps/brick.webp",328090,"18bf47cae04b8141226655fe23b937e3b8eee1e5e143344a8c7de7f6f1f3a8ba"],["maps/concrete-n.webp",68730,"b347b6e71a620324c3858575e2e31be3d837ad5d04c94caf7b1f489fde0cfdf0"],["maps/concrete.webp",130342,"152e84113b22bdf430730b969bb735160289b6165239430ceb3eca904d8fd63b"],["maps/grass-n.webp",159392,"69a9a8693f873d62bda6bed06f2fcaf2b3ebd9870410d51e58ea9f88245d62d8"],["maps/grass.webp",600042,"b7aa11ce0c3c19d417262067d94c17608f528495e2e617064b945d8aa6255044"],["maps/leather-n.webp",401838,"8948079ae6c68b8092ff6b2aee328fc636390bb167d0aa9d816a78a7bb1e7555"],["maps/leather.webp",440806,"6caae470909dd03a91afdf2a329ac5bd376e43a3f697791b0abf6429455156f0"],["maps/linen-n.webp",562588,"67a7563155cdf720153d9564f962c3641d5ab64bce8785918ddc1bbea8f9cf58"],["maps/linen.webp",602088,"278ac8c8d698ef4bb48f339a937acca7f236deb73b55a5c436621faf613dd9b6"],["maps/marble-n.webp",180780,"3ef8a7f141ac3ecbf8d2119f1f951734f69503099eca87ecf6990f3c9178eff9"],["maps/marble.webp",455524,"35836475ec12746f613e40673be2f6629f0a817b5ce68bcee38830591f97e884"],["maps/oak-n.webp",189108,"2781a841b1bcf3d237add8359666006c6e97e0499188ab7b94703f416bcba3f5"],["maps/oak.webp",1244040,"05728e5a8e6c30af5ecf1503134a3dd94313cb72a0be284a29cecc84aef27042"],["maps/parquet-n.webp",234420,"bb29958c9bf323418662ec91a5fce4cd83827cac5e0272bcb7f63b131ca729fd"],["maps/parquet.webp",1484012,"09d458a334bf28e43a5340bef85b8d5a721cf1e32d0463f4f84c4fea025a5bed"],["maps/planks-n.webp",226186,"e5ec2049ba1754597b8def54c25d314ee9c8db2ad93934b50e21087ef9e9a65f"],["maps/planks.webp",1643744,"237dd5155cbcc06268908bf9ee9df42819bab050e9768ebe911e343c7d24943d"],["maps/plaster-n.webp",100688,"55d348f09916f559b5abfa64a10a0eb4c2355ec682c6bf235d6a00af2d383a96"],["maps/plaster.webp",243530,"31c736701d380bf6de5898470611881429626b6d0919f7b5d17bec23f783a28e"],["maps/rattan-n.webp",71608,"046e5f936cb3166d5e694ec60788d6e6ade594962275d326ffb71e1995bf8d9b"],["maps/rattan.webp",265300,"ca6b7e6eb66b77bf7342298b69146b341c1f45a03f19baa6a80ff22156fd00bb"],["maps/slate-n.webp",82826,"b711880f4ac1933b19fd8dab2b9814994703061385d292966998639d61119261"],["maps/slate.webp",289936,"5c60b91570ffe1c8d28e88f3ecd277267c84988323e4526ebf44c5b5d24a8b48"],["maps/tiles-n.webp",17402,"13741f16ade930e000de2ce73e64238d096eed307ab100b45b94f1a7bf148f22"],["maps/tiles.webp",62532,"cc74e211f5d26f166e1652adfb03ee1eb2d4203ae1c4144133f90da7d83b746e"],["maps/velvet-n.webp",336638,"b90f2327935ecde82fd9ffb162b45219c0ea79097cd7742611c3e6bea91740a2"],["maps/velvet.webp",370546,"b3c80b9431f0e7e934fddf4490c27c00ec712e71eb6d2c76f3ac1291e5036579"],["maps/walnut-n.webp",176668,"ad7683c726b037a0e5f31e41f482ea04dce712bd371c0fc2f799892db1ef5a4a"],["maps/walnut.webp",593878,"ed0981008d09b4b291ecfd9417ee9263149ed7004d0c79ab0d5360d499b7d475"],["maps/wool-n.webp",158870,"b0bc055e0068caca1f67eeb689d07e1c0fd18bbd09c98d184c8de5cbfff290c5"],["maps/wool.webp",407894,"11884d8258742fa5aeebb199d955c975862297c3aff0183b154051cb7c199a3d"],["atelier/ArmChair_01.glb",478956,"29d7acf3b401b35f0133ee36a2bc9b13025319f83d5eba40a36f4a60852f15c5"],["atelier/Chandelier_02.glb",524736,"7cf1d6b7c5df5c3d096d019023530e7a50f54eafac228d0f78db301ec3086eb2"],["atelier/ClassicConsole_01.glb",425968,"6c4b15c385b0866220360ab87e90aea0963d85a16e5b12e379382f11c492ec46"],["atelier/ClassicNightstand_01.glb",223524,"9ffc2fbab401742303e58a676061783b6e7afcc4066e52d62e35e8ee2ff81b1f"],["atelier/GothicBed_01.glb",927680,"3d962a774a9e244eb980f9cdea511f95c848dd759a2d957ab114ca08e05bb15d"],["atelier/GreenChair_01.glb",351212,"57277d63da1855a3e6ee756f0ee2ef776b5277f172152aaec452e9e3475bd1e6"],["atelier/Rockingchair_01.glb",865488,"101b70aaa05f20463ebf1176aee77b3e91d37582297b34b9ed9831283c8f9c56"],["atelier/Sofa_01.glb",1077096,"6f3b52e0893ef172775f8c697580b8f86b89a9eac84224bf8e2ef3db4c7544f2"],["atelier/alarm_clock_01.glb",305620,"9bacefe7cb7f22abe7cbcac242bf9a4921d57d94868dfa18abfa9a3830695b54"],["atelier/anthurium_botany_01.glb",528248,"16f4749eb75f93ecafc6056e71cf22ed1ccba0fa22f5700da84ddc8a548ab56f"],["atelier/antique_ceramic_vase_01.glb",249240,"158ddc0f18c5d6d76e0dc7ea4a5564cea6c09080781e65c7243aec20a70356c5"],["atelier/bar_chair_round_01.glb",520208,"2ae898d8386f2d0d271308681a2cf7538a82d826de410a3f638fb48b2cdc2cec"],["atelier/barrel_stove.glb",509656,"802edf861afe6d85fbd60277388a3fe2c2cb43d383d96c9986a3c8ab26868eb9"],["atelier/binder_notebook.glb",350872,"24b7c6407c1e89d5f4c782894dd9db98285c5e90f304f83ffa166ec9e44e4e5f"],["atelier/book_encyclopedia_set_01.glb",556544,"613f07fffee2c7a20677ec464f5e61d909d9a55807b6722354999069e38cf76a"],["atelier/brass_candleholders.glb",1871680,"2caba964196d86810a5287bf9ecd150e52eea7a3243055851ec5988a36476fe5"],["atelier/brass_pan_01.glb",281912,"b49d7532bd36233d1774919b1286e81a7ccb3880769c4b7a2106ff13956e2c93"],["atelier/brass_pot_01.glb",275636,"7f54809961d2eed5d8ef18ff07b56d040eea95d8b0f2b241d751d2151d6111d2"],["atelier/bronze_whale_statue.glb",404240,"a69666779ebc0b27efba7a8a1a9f85a9d0b6eaa873e8ba92f33a5173998eb098"],["atelier/calathea_orbifolia_01.glb",292008,"c367fab859c03f997c4bfb2f7093498432215cab50425fd9a119d72fc98d9179"],["atelier/carrot_cake.glb",788960,"9ba867fc9c9fd5ffa2cd7a30261acbb3ecd9283caf9a77b40a8d0ed04ca6d378"],["atelier/carved_wooden_plate.glb",267176,"cbb0401c6ef68385fa990c32987bd8ad78b4b2af1743bcd46f8207347ffd58eb"],["atelier/ceramic_pot.glb",331788,"bd4f49b5a0a2100fb57c9efbcca569cb33dad1622d7292e7f6764972957ef6db"],["atelier/ceramic_vase_01.glb",106788,"a12b7e2380ca76e3b5c29fb6e91e89e0099478bb6972f5d073852fa6068c6fdc"],["atelier/ceramic_vase_02.glb",321056,"4b7fa19af5b8fde0e6745b7a53df36f99ebe8db43b52a3090c5a1046c51dedd2"],["atelier/ceramic_vase_03.glb",373740,"00e4e03864bab4269e5122e86497e243cbec720b7368277b7e6f567b98a2096c"],["atelier/chinese_armchair.glb",682724,"9514c5eacdaf2e9d91626f79052427abd9ed0e34e5c9fbe6962ff119b26397c9"],["atelier/chinese_cabinet.glb",991848,"965a6fc6b0e3f5737eefbebbe2d2caf969362c55ec077af1cdf15ec76d9ceaa0"],["atelier/chinese_chandelier.glb",424504,"3a4dad5ed895f5f605e836dc2fa0d9e2d501ad5600ab2bddd185aa608f463307"],["atelier/chinese_commode.glb",321944,"123dc58a698704f423881a50b3f8f9bf8a693f53fe3d85fb22ddb1c2dc45cc98"],["atelier/chinese_console_table.glb",574552,"e30e2ee986cf6800eb6e772c737868703b90cc0b9815774ce413b8134b113bbb"],["atelier/chinese_screen_panels.glb",941668,"cb2f361191897f46d0ba55bf6ada89261379ca83f579dd59c58e842e12cc0d3b"],["atelier/chinese_sofa.glb",868332,"6c88e31428c7abf4f7d289805b3ed7b3afe574730c8da0b8878de2781c0d8da6"],["atelier/chinese_stool.glb",272712,"c3967277559cb518987869ab1e2e0699a92c6574327afaa3ad057ca5a3b6ceec"],["atelier/chinese_tea_table.glb",661948,"4554f4816da422c22c9371852cc19950933a2e084d3e7ae5c39439fc5e9c3085"],["atelier/coffee_table_round_01.glb",662388,"bf8efce3b11425f6d06e330d4a2a814b5a6174a241cbcf0eaee1c9bf553403ca"],["atelier/concrete_cat_statue.glb",807460,"05184df371ef2dabeb5a4a216480f0c74874246c8b2a948a7dda81c263fcf316"],["atelier/dining_chair_02.glb",334696,"2d9b5a13e19f0464e8ee3da5b787d9925161fef3cfc55d6baf3846b43ceef306"],["atelier/dining_table.glb",502544,"c0442a4ed6561dc0d391ff78cae9bee38f5e534fc3e34c7505fae6ea47f6a4a6"],["atelier/drawer_cabinet.glb",354872,"b914f602cfed2b5078cda1ed67496fe74b7ba25c5df26b4bbd80d364d874f049"],["atelier/electric_stove.glb",362040,"d994229f620e6aa048cd29529f8692bc08d65b0d420aad6a925055efb663147e"],["atelier/fancy_picture_frame_01.glb",791632,"0e1bdfd22815ffbdb1c46ec9f54eed2bcae3972db8c343ddd7014bf0c22461b8"],["atelier/fancy_picture_frame_02.glb",1199300,"de861a931772ea5b8e870d056e32f2539baa05af9f3a88b251b61332199c660c"],["atelier/fern_02.glb",442740,"14e00b451e5770da915290eb03bfb23b55e14166fdd0ae5c393182dcfbba8927"],["atelier/food_apple_01.glb",279240,"3879844e0eeb5144780471122943c670a8accb1fe29b425ee04ac42e3b431f6b"],["atelier/food_avocado_01.glb",341312,"df8a6dfba152124169cb7959adf2a3e389c0edd909622b28488c43e55f55cba5"],["atelier/food_lime_01.glb",349456,"e1fb25c23692c4f9876bf3f2ce38ff56da649a9fb7acb1644ff2f3979bf3ec9e"],["atelier/gamepad.glb",202564,"1e853eb48857d438e1bd1c06b945c6219970e1099a30ddbc50e4d67e64cc2bc0"],["atelier/hanging_picture_frame_01.glb",187296,"86ace5225f107791711db001bacfd5fbc40195bfebf50e7d617935cc9e98e59d"],["atelier/hanging_picture_frame_02.glb",330620,"4c23dc6ef599dffd0bd54c2c611b08439789ca68eb66333bbc96f583b36df862"],["atelier/hanging_picture_frame_03.glb",426224,"547c3a7f4a90834f311260730f4e5b41e528adb1c90f76f53626534ad06df6ab"],["atelier/horse_statue_01.glb",435460,"90cd6484da38e5e8a4a3a07dbd0b7cb9bd55013674cf68225640e5015d44fc46"],["atelier/lantern_chandelier_01.glb",597940,"228172a18fbd4b6c86453b2e429d1efb34a8b88763b4173f94e9d794a09c4bd1"],["atelier/mantel_clock_01.glb",435500,"f8077043e925d8f299423011b5aeff753cfddb1222186f069dc0362cb503476b"],["atelier/marble_bust_01.glb",414248,"03ef313d67a5449c63c6f310819d107610c4e5131c266b81da782964117918ff"],["atelier/mid_century_lounge_chair.glb",1122164,"15f13575d411d5a246d1c506cb2e98828fd5ae91bdb4e13f7938aba900a84093"],["atelier/modern_arm_chair_01.glb",922332,"55a807f8d32ff81813b0d30769fe0ad0cbdcf15a6fd086aa00f32f937b324b5b"],["atelier/modern_ceiling_lamp_01.glb",182008,"d85d3deeb5bc0db26fd143a95ec8929c55c4647cb650821c84f6b72ab1523519"],["atelier/modern_coffee_table_01.glb",766184,"d81f88e45141a5c90743c4a7f8595c61eb6b04c982d10ed551f4ee120e8ea547"],["atelier/modern_coffee_table_02.glb",567132,"2c1287c5cf5079568432b58a27b38260ea550713e4c59342af43bc4af2a522b5"],["atelier/modern_wooden_cabinet.glb",1619160,"f965af220df9397189a43807e48e5c2171d2a31c96148d449f74588c6a289167"],["atelier/outdoor_table_chair_set_01.glb",466696,"374a8a40b58d07c02281aa2c9463658ca09a4a3faf3f9086b35f09a08480dfa8"],["atelier/pachira_aquatica_01.glb",878504,"3607f66501697ed53d57362f017d969ca5ed3649bcff2effa1a2e0d15ee06bdb"],["atelier/pot_enamel_01.glb",290572,"833d942e6e7d98ae4a210cae23bb3417ea2557749b14c1f92a69a3ba90b50956"],["atelier/potted_plant_01.glb",901576,"a5fc483447c0e112d4aaba6cdd97881b7e025ea7e5edcf2044f5aabfb8c557ba"],["atelier/potted_plant_02.glb",835040,"b235fdb55d2dd2d55aaf14b83301afb324204092d53db62459a39ee751234070"],["atelier/potted_plant_04.glb",327156,"cc8df0ded2a1e20bc198b4eebc43032fc014e074d2c5a5f22f70c90088a0244c"],["atelier/round_wooden_table_01.glb",223540,"6e9752124550aa20f4922a86d73f75df7d45d613c02de0ec593cfff854398a38"],["atelier/side_table_01.glb",267200,"bc686c0d414b12cf8599ec02e44dc13fae877a9aceaa8c9ddf18ac6fcdd76bd9"],["atelier/sofa_02.glb",580432,"a9d6c7c4062c1c1040fc752f4c4a5ece3b457dc79b5887149f0424b7ac9bcc6d"],["atelier/sofa_03.glb",1035120,"70eece0b6b6b8efff108ff28a82705222ae126a92e2b57a074af04de7a508aa1"],["atelier/standing_picture_frame_01.glb",259580,"1f23ecce896e4cf91fc38d4e3f067bdebd534efb4f83eb12c103fc9052d95fba"],["atelier/standing_picture_frame_02.glb",349140,"fba63230bb4f6be63c2cb970e7276b4826c2ba98921b8395c6cccc3075de17ce"],["atelier/tea_set_01.glb",352164,"d5830b62e294aaabd1c09dd6fcbe3e3d6c36bad623b056ea780782c5c2e1ef5f"],["atelier/throw_pillows_01.glb",699360,"8227fb93651a78b92da4c8ce5f0caf451c1ad2f22af19236c2357f000efe1a31"],["atelier/vintage_day_bed.glb",556604,"8bc68ce332441e192ca6a3c4c2239fd3ffa78d2e245ab66795fa6d562cac0f8f"],["atelier/vintage_electric_kettle.glb",554892,"263cf1b185211da996131a4ff887a80997dbad82d2004140e8511d4c9ac9649b"],["atelier/vintage_microwave.glb",299248,"68d923c4f45992149dfe48a8b865088d6b6e2271abfeefe9f37379450ea65a53"],["atelier/vintage_oil_lamp.glb",383032,"1ebf34c9c2ca1a8fe764edbee274264658020ff79750d32f7520dbbc5ff46e08"],["atelier/wall_clock.glb",209260,"7012f1bd1dca9b222d7dd3d5ec6e44af0bf13c79a135871ad91492a64c8c6465"],["atelier/wicker_basket_01.glb",490080,"689b1ac1d4511db6bcead1610e00d7db2aef79cb0e1074b2471ab7c27eaabe73"],["atelier/wicker_basket_02.glb",605604,"386ee11cf80ef20b9a99b70eaf0c819aea88cba15df04f1dcdf79cade803c41c"],["atelier/wooden_bowl_01.glb",405196,"679a2a8d5c91aa1e9fddc46cac90abc3a707118f082172704e16969edc764ab0"],["atelier/wooden_candlestick.glb",449888,"3a2ee4668488c127c85f7843d7c6db918e2c02783e7ee32baf5a3e2f20f19167"],["atelier/wooden_cutting_board.glb",342764,"4a23e727c4ef53cf08995784bfd45df357baec7be51557fa6fcef430d65fc905"],["atelier/wooden_display_shelves_01.glb",211604,"c64e29ba5da8b3cd72065cb72c8633fbf19049587eacb6bf38f2f0f4ecd8e00d"],["atelier/wooden_spoon.glb",375420,"6a72696ac7df5c3aa89af7a205740fedb379ae852553ac7bdbf62d8645326be8"],["atelier/wooden_stool_01.glb",575208,"d033fbcc16bbf1ef9ddba2b5230b1c71c5b7df1e58b1c4a3e48f3b8bfae436ec"],["thumbs/0-0.webp",114138,"8fd970e04149a89fab560a0456e5fe40fbff787e145486b49c6bdfd4f4e4b72b"],["thumbs/0-1.webp",124150,"4b180c29ad5fa8ba853eb96705dd8fe238989125cf794faf7df6ab90fc95f83a"],["thumbs/0-2.webp",105934,"010993f504433af816c88dfda272cb26cf1f91fe0d80ef13c5681d0f03f5d24b"],["thumbs/0-3.webp",115112,"b0db98b5e737245a27f93fbb7ffbd9cdf75e2755be376719794fe2e4401e9b78"],["thumbs/0-4.webp",109678,"65a9d0c7455d92970b282df71f436ec31f2638c4b888395c7c95545ce88f35a1"],["thumbs/0-5.webp",125582,"2133fa527ed7f019a8f2f7a2ba1907feb62941078326567fb24beee352eefc40"],["thumbs/0-6.webp",51338,"88ac94293926bb61245a410a790d86f26c4b3e01efa0d22bcf4d5b25a52d017e"],["thumbs/1-0.webp",109266,"a64f92445b4be36aecd62e4c0f5af8ae1f7c899929fe1546bbae0ea103c6f172"],["thumbs/1-1.webp",114998,"18074eb42c4e8f68520e736b439015c5b1c488aef9b78be0987c5e4ed638c1e8"],["thumbs/1-2.webp",120844,"60954bf66844aa018536ed7e113d44e57b338c923c6196763a70b5d2beb2d8b5"],["thumbs/1-3.webp",99360,"3ab64d38c59ba2337b1027359cb90e63f631383057218d1bae23d8f5fe94bb08"],["thumbs/1-4.webp",93910,"3231c801cd56c3d747ee71b23820afa49c6359cd294f67d848ab48d8835293b2"],["thumbs/1-5.webp",120442,"af8938f0dbbae5e8c7c1bcc0c20df117a88e1c9d4dbf542e70a9d27379d27fc2"],["thumbs/1-6.webp",111834,"fb8ded8ab12d4577a84979938298977d26e90b7f0aed1eebb4c72b1e71294482"],["thumbs/1-7.webp",115086,"5a2a1e8445352bdac033872948ed5688e06f583d3847a9b568fc69df9cd513d6"],["thumbs/1-8.webp",114906,"dccef0f87e1da77f1a0a3f0a3631ec1bef57664c3179104944a1c566a3c85c61"],["thumbs/1-9.webp",75272,"e4f8e774e95994fdab274ef34ec983da2edffc7bdb6ae70ac1f39b770b61c3d1"],["thumbs/10-0.webp",48236,"ac911033175d68f17d4dcfb1480d23d7a15ea4a0d22fb959e79e66f1d79abe27"],["thumbs/10-1.webp",51516,"650053bf56aaf8b4b3479ad3235f97b86c0e2962fc1f18c193ea8ee294e4adf5"],["thumbs/10-2.webp",27960,"ad8391d8933cfbb2c4b2cba62f476d56c8e3375fd97154a98a5ce3ccd7c20954"],["thumbs/10-3.webp",89290,"024d8ef3f27e929a72e2c7b5bdf367a4740f093cdd6cda3f54a0435518162106"],["thumbs/10-4.webp",24798,"7bb1dfc79b06a457ac57390b78cd8250cc1182cbada27cb0f1077f1714257b4b"],["thumbs/11-0.webp",119826,"6975307e3b0404a80d26b43d89cfdbc59d903e6672ee4250b3f4fd305f68eb1d"],["thumbs/11-1.webp",113352,"a7cb734464d564754a8693fef845d8768610f833df1c3588a6806d85b09c9d9d"],["thumbs/11-2.webp",115050,"678ad07363fd3a4782f89103514dfb038b4c345bcf3e8e59a33751f706de4e0d"],["thumbs/11-3.webp",113684,"e921c5dc94efe18c6390761040b4114e328b290ecad00b7cbf44331da6264ecc"],["thumbs/11-4.webp",50432,"797ce654c872a19625edf8fdc645c3c0fa0441dae7949efda2620e9a8c4ea1ad"],["thumbs/12-0.webp",84822,"7d9dc6df7b360caf8842e676716dca486cf83b7af9b62c8485db7e18fbe69996"],["thumbs/13-0.webp",91326,"15d033c61104f3ef957777d7d21cc682f9bde1e5fbe69c78d4ed741520b48e4a"],["thumbs/14-0.webp",74246,"b13c7faf25f807e7bec8bce58037bba45cc2bcd1fd68371c3a9d6a661f603114"],["thumbs/15-0.webp",113880,"a070c07d7154ebc39d91173bfed3a76727d93b5734022f3ef5d74f0143642252"],["thumbs/16-0.webp",142542,"d1860e152dff9ef38224387fcf6d1222a8458cef9cd39e00ddeaeef622c83430"],["thumbs/2-0.webp",133448,"c68f43d09f578dd14aea8db281df4126d2281a7c92520ba3362d38fe90a1650d"],["thumbs/2-1.webp",120040,"3a3900b0b2d085d49d010607486d084f3b073a6d08ab8964c63c41e386016a50"],["thumbs/2-2.webp",125822,"c5456e1c7c698e95641f545382f3828f802b15f3b3ac81626fd7f8fd9f249d99"],["thumbs/2-3.webp",122858,"4d7a53098ef0ccdf8ac70a38ab10839a1ce84824ad81eba256c308647f142266"],["thumbs/2-4.webp",121068,"52e545432f38601febf87d557c09c24db05a8b3aaa64083117bd808bd9fd7c77"],["thumbs/2-5.webp",140382,"5c091a45a9588f21909cd106c43f18ea3d4a3409e716f8de8f79ae4439cfeab0"],["thumbs/2-6.webp",114558,"bd2aa0e096411b42da94e0a32fa42634d4288eabc36b8eb68065c4bb468b591d"],["thumbs/2-7.webp",93932,"4cca65dcf2fea11e037543d3c8e4a2a842b6af36ae239f88607a993cbad84ff9"],["thumbs/2-8.webp",114402,"61cdf210ad0e892bce68f9c8d015d8939dd8a20d58d79f0b597a33f0f2b4121f"],["thumbs/3-0.webp",128938,"c6710798b3aa9a77cc66041e53e8ae587ea7efe69bc9419b2a1bf34cf9863bf4"],["thumbs/3-1.webp",128324,"435b752b4ebc76e6f2c37bd9e5ffbebd92d18e541289a4fdb23adb180be570fd"],["thumbs/3-2.webp",128408,"15ed773b8ef23c3cc7fad127846846409f6a196ac37bb48522f3876f36a0b7bb"],["thumbs/3-3.webp",132658,"34010cf137f9430d1e3803a34743b58d02cdf3388be713b17138100f2ce7eb8b"],["thumbs/3-4.webp",123616,"4b28cd64683a24df043ee25cee48aaeb9d05f36e1e5f4e6333c2ece0600cb3df"],["thumbs/3-5.webp",54872,"98ee5e9b894925ae7fd35e62c830a01cdc6eaaeba15582bc5542cf1c6df9c113"],["thumbs/4-0.webp",91070,"d60a99ec1306eeaae9351e1e56e0acc34867fe0a1783b3ca399db5d844ebd00a"],["thumbs/4-1.webp",102474,"60560a59c8d963134a72c1020b197c13fc5a6a3c97a061fdf78a7d2888235aa5"],["thumbs/4-10.webp",101336,"d8d01a3888defe1d351541c5b6ce50906f469dca97ea9587844a1ccd0d6f4a06"],["thumbs/4-11.webp",94194,"05cdc61e93036af7659b24f836919fd4900b166e9f21339717dd568423856165"],["thumbs/4-2.webp",98290,"42cd25f65f4fb27798912d22f144065b412357c81df4f5ef97ae7f8ce478d9e7"],["thumbs/4-3.webp",85376,"440cd489f3965ac7f8ea4b7c6c1c59368aa9adda1165a6775a205b87fe828159"],["thumbs/4-4.webp",84768,"85f56f3eaec321ae6e54bff425988b6346897f4e8f72b846cf1bbbec631bace7"],["thumbs/4-5.webp",99982,"34b9a9d23715b990b8fcc0ad6396089f4cb886bbe80e3b1f78daa8591c8de859"],["thumbs/4-6.webp",89836,"b26504c7abbf98fd7bcfb8610416513913145a2cff5091e78d9908a32ad9e43b"],["thumbs/4-7.webp",92248,"924edc038f9faa13d3336e2cf3e071f7448e0c187edf9fa5a17f72667f245722"],["thumbs/4-8.webp",89734,"cafc6f5876905247a894fd9bd00757fc6e0b74ef894fda6243b47e1d2fa6551e"],["thumbs/4-9.webp",96734,"2f2e1e5b8dcfc9d5d491b0faceb096c1e1a8d6e300b373e8a16077143de73939"],["thumbs/5-0.webp",82596,"61c0a3186d48863200d558220b05492b380c040f384b3a97f885b4da1cb9a02d"],["thumbs/5-1.webp",84742,"3c9cbdeb1c598714aca73abba2ee95c9bdc73b9ffc8437c27cf9c7ab55554ded"],["thumbs/5-2.webp",70562,"ce66adbe92aa806d80ac74106908314a0e8304681c913ee493a3f8a3139d3f03"],["thumbs/5-3.webp",87678,"3e7ec92265cc6bfc15baf9fa82d816ab65d2dbcdaac4473dae072225b5564f48"],["thumbs/5-4.webp",90468,"6bc900900e55e74f86a5288226864fa8f49afff3a9befa1495eec1645d940102"],["thumbs/5-5.webp",76130,"475235dd56aff3ad9427b835e2dbed123d35f6dac4aab8506ff671030482e973"],["thumbs/5-6.webp",57488,"f5221a8ef502a7b7f126cc08f127562144ff4c3303d60ca49202049ec4a179e9"],["thumbs/5-7.webp",75866,"4512fada22e700bee707734a11675890c91891681fc37b9a174d4bd0d16237ca"],["thumbs/5-8.webp",42238,"e27d29819ceb077629e0716685d1f7f0d6002662aafdbfc48b0c01260a39c11c"],["thumbs/6-0.webp",80922,"5f0aa3fae420691c532a08b10b3850c68230e6caaba5f0ad7f024fc6d93aa8b8"],["thumbs/6-1.webp",77450,"adf3c9f29a39b6b96b45ba328fc845236ca2c8901c1f4daa7a7ab2293bd87341"],["thumbs/6-2.webp",81332,"73dd5104c97cbadb4e44c824d812324b05a7c4c42869b636a6448c163b1b5a6f"],["thumbs/6-3.webp",72598,"a685f75faf9aa14693c3a1e44678cbe16ed7603c943369091fb95296f48a1360"],["thumbs/6-4.webp",32364,"cd662c1d56fb76dda5aea050360f4effa1f674aa103fe6a8520b1738307a93c6"],["thumbs/6-5.webp",18228,"fe5e6ff3f6a60b93f2365dbaaf286210ac21c95dc314dee03bb802327a279307"],["thumbs/7-0.webp",37516,"ad131317f2e722e65dfcc4a94833bca1b9a788380177e0c2cbcefd11efdc992c"],["thumbs/7-1.webp",33498,"3164fe95b595eb079170d1784f43535af5af1163ad26d3c930fef004537ca26a"],["thumbs/7-2.webp",58500,"92d9ba9b3f3b3964f5d5692c48bd8aef2194b0e3d78b2370523a7aafb66388af"],["thumbs/7-3.webp",77454,"9e6c1460f0a2ecb1cd1831a7078ac74e80a86b50ce9ab70d90426dbf42153818"],["thumbs/7-4.webp",69816,"7c3083c1c038a2e9cb0f33f5d2f3c73c515941df30b4b015452cc8c5b1c25763"],["thumbs/7-5.webp",53360,"51e5e20ef1dd63fef98c8ffbaf2d73b8c6333e8f8d181d3a0bd0f2072229f54d"],["thumbs/7-6.webp",52534,"42f4778f77be1efa52656352ef1839cb886515e7581ba384090f12033b941ccb"],["thumbs/7-7.webp",45608,"693e4a20964763b2f17ce8a73f0ea940f884093be7559545eb1e584ae7fa0045"],["thumbs/7-8.webp",29574,"e519f46b654566e7a67880b83e13ccf511edf82a7c5148e4891e1ecd94ac4149"],["thumbs/8-0.webp",114832,"04b00e24b841867cfaa8816c8a1b96ad052a7e45f145f500b165230f6883e50d"],["thumbs/8-1.webp",98238,"8289206a70be20322aaf1475baadc748e839063d8f58eff9b0fbe34e801b0c92"],["thumbs/8-2.webp",104842,"d4a5e6bd3f1218ad809a50a8072f1862f2a9fdf8f08c7ca9a1f0b1ceb42a82b7"],["thumbs/8-3.webp",59088,"f5bda083adbe0313e5941421c160abedaf07e234119a9b366cb5a0a330d6eca3"],["thumbs/8-4.webp",47942,"0f57b49f37bd21807e4565578f65c1c313616f051a6a12c3b6e165389505820f"],["thumbs/8-5.webp",103156,"068f3ffd19ff9a47dd91df0ac527f6edf764c26d6a1f675ddccdd496a27a5136"],["thumbs/8-6.webp",35640,"583ae30bc39f8034158f56a9b0ff6980e0ca12a33eef0f8484de5ebebcf6dfb2"],["thumbs/9-0.webp",88038,"37fe26e3ef2a42bae1b013c79e9ddc32b86021bfc0e1ee0f472c9e30548c2cc2"],["thumbs/9-1.webp",81746,"6d04dc43367b8b5a7212e04ccf7065cb460c3fd448b2c765a20358b04d252377"],["thumbs/9-10.webp",110436,"5cb3a77e7f9354e77485c20b5a1e03c0f881fe80051304516b3814fb39c177b0"],["thumbs/9-11.webp",91508,"fe327aeff04198d7bc4b0279d545f37f48e303aa56426caded21a249113bc725"],["thumbs/9-12.webp",114458,"18f37cedb692d6849704f6af8722a66896fdb4d0168e5859221edafd1a3a03ac"],["thumbs/9-13.webp",17822,"41a5aa7652e8f406aec03da6d6c98b9bce8dcadcbedbb104b2d15074a5c39172"],["thumbs/9-2.webp",95974,"25d589464424a425dba92c1b015cc204d83c92654ef0e8a057373f7edc20c31c"],["thumbs/9-3.webp",98366,"b2202310bddb11d1d4ab4f86eca18dfbe3454bcb753b340694922284e3ec9468"],["thumbs/9-4.webp",98388,"280830628a5d45dac40fa76b06ec5ddcb3b3323193d919f5aca4f6a9f0cd1e81"],["thumbs/9-5.webp",91060,"e80bedfcb0c5b57f41e4539efad9e420246fff76dcb7908f65b35259831a463c"],["thumbs/9-6.webp",107778,"03c8cca860b33c346d5f7378c4057787c514d36352168a83ba844d4de59c4ab7"],["thumbs/9-7.webp",104242,"442403cdbf02aeda0bed92389376dc3750639a94d62c4510281542167ea7fe49"],["thumbs/9-8.webp",103760,"379223b7b02f3f2ba15a657d3407e9c8a71a4ffbc025654725e329bfb7249f4e"],["thumbs/9-9.webp",105374,"948333712baedd6c19e0063ec41fae803cfdd07f0981a29fd362436003a70c5a"],["views/arrival.webp",187704,"20fc2f17336e5ac0cec5a9182402eba0251731eeff11d6dd5bb69531edcd43b2"],["views/home-0.webp",77410,"0dda99114adbcbfc67cc44983e6241b8311cc379ed6133fc8a456256df0bd6bd"],["views/home-1.webp",103322,"a33c4407e141d84bfc9a0adbc0da1a086c81002ab45d4943752245c081890aed"],["views/home-10.webp",83162,"fbe46de5e92f64424f99f0f3d4cbddbaddc72fdae071d060015c82aec993464e"],["views/home-11.webp",100438,"240301e823cdf4e123f9bf796f7ea703eaef119c4ecf8037f6a6d8b16baea096"],["views/home-12.webp",96398,"d50ebc42f9c84708e7fe75a4dc51c73f17e00de425214238e5d1acb5e4dcdf8a"],["views/home-13.webp",104118,"d98d5eaf53dc97b19dcd24c0bd681cbd6ffb853c1c9cef3dd625fba7a756dc57"],["views/home-14.webp",107072,"e9cc46c9fed953d739f3d7f2314867c579eb52801e2b334385339be5d4e621b6"],["views/home-15.webp",94558,"dc1b33b7db8e89c8b247a4654bad4fb557c83d7a34003f079a8c15f43ae3c581"],["views/home-16.webp",78794,"a48a4abc3814edc32c5ee0361378d631e062830688c5a250ee04335c73f25be4"],["views/home-17.webp",111756,"d5f899b66a2b5a83f79c691abe65efe61022c5e911575f712128dbfe0d8ca667"],["views/home-18.webp",94786,"7034533434f12521bebb70a0d1e27f96142b6213d075071ebfc5cbf5202ff13f"],["views/home-19.webp",100738,"fed62f6895e32b360417dd332319eb09763bf09d1c9ba94bd1e0ad0179a21fb4"],["views/home-2.webp",113538,"15242dc5a145c66981ab09fc51c46653f2cc291ed4b416a30eca26f76fef2de2"],["views/home-20.webp",106590,"1ae9796520c4570423f9a14a1bbdd36093f3745bd03463b9e776fe44f39a725f"],["views/home-21.webp",118538,"9f1d961bb337ebe1e0ecec853fcf8303671856ec7c3a1bc0b8dab619524487e0"],["views/home-22.webp",129746,"e5095ebdbeba4ac9bc28a40127041cabe4a334b65c1268a1b83a7f28033e3716"],["views/home-23.webp",87406,"4c2d02ab87ee09d9c5ee4231002ad00ed9d90186589cc182c99879dc339b1784"],["views/home-3.webp",94894,"04d84695b7369e19e725fc9d985bb291b09c2009a7019cfb2b4f05763a1717bf"],["views/home-4.webp",112186,"73a38b431ca936e0bad3a4f2c61d10cabeb49bfc550fe7b874c862b47f8a50d8"],["views/home-5.webp",92976,"3b9d2a33a1634d5512afad9f6fa8c919d9b4503cc361b6287a973e8ddd12069f"],["views/home-6.webp",86672,"ceedf76e9570a071ddcfeb23932be531826d70109d979937066568a6c957c9d3"],["views/home-7.webp",86996,"41f355aa4baf3d903df4b0e25918c30b100841fca1c0f1a91936781e7a472ac3"],["views/home-8.webp",103642,"655abfb25628d732c4a3068aaa24ce1f1ceb30f7e283a77d04232e6432812d51"],["views/home-9.webp",93738,"f5a532398cecbf5b1d943ffa2083669d99dad2537e0140567bd3ba38a1d81805"],["views/style-0.webp",77564,"61b7a992e0dc306f262ea5539818d48c1b7def8ea7b037eb814eeb60a4052d6e"],["views/style-1.webp",69322,"f87ae7489b28cb0f8b7bae23d58fe2b78080eecf19ac33e77548c63ac07402c4"],["views/style-10.webp",86694,"b420ea91bedefddb7595cf7d899f8278239649a0a8ec32485afb4a3d29b94749"],["views/style-11.webp",74384,"044f26f6e3ee507dd0bf793ffc84acf8b005c897c334b89f1160dafc5034abe2"],["views/style-12.webp",88304,"9546360c34c7ca69cd9abdb1bd949c124ce9db41cf4cd028bc2d4d93d6a558de"],["views/style-13.webp",79600,"1356e9161398a8e88915f4223fc0d4d57e34dd1aa9f9097bc7fc2184db2b2597"],["views/style-14.webp",77840,"0e18a7335b5554c5ef68e9c1aa311e23c4454c869bbc68f69c5354aa888a0591"],["views/style-15.webp",80342,"3ed8cc19021c14f07a226c85a6b8561be434953ff0f91c82f53ba1e5593cdb05"],["views/style-2.webp",109192,"e31bb8cb43a6d5f1727c72cb8e30de608cde3100b493657bf689d606501ef19f"],["views/style-3.webp",90250,"7a0aa8a8b656cee7b4f1113e781d2705d4fe56d121fa718d2743b2ff240460d7"],["views/style-4.webp",82238,"9a0dc168f724506249a22c0f69feb031eb9c2c7b9a062db4e5fd5bd676eda8ac"],["views/style-5.webp",81302,"7c8440a9ad54d80ccf2699e308956afd7558d7559f55b0f13869abfa8f85f5dc"],["views/style-6.webp",81126,"e30640d5bd710e4bd1099965052c464ffd1b25f75a3ab3bcf8a770b55dca7619"],["views/style-7.webp",73424,"61b70202ce9e90e3c195491a1b75b4b8b38bb218bf06a8fa091dd0f94697670e"],["views/style-8.webp",83464,"2ec390d9023aae1bdb5662cd25447e4e152433f2ccbcb394b97f69869d48ad3b"],["views/style-9.webp",107676,"03b46e1bdf2fad7e8e79db8e32a0b4672b7e78fa3e77b3f30d7740da9e6dc1a3"],["sound/coast.mp3",247425,"eb0c00de1a601149cc4c4a17443f82b915f853a0ca393e7183efb2f2fa85e3b7"],["sound/grove.mp3",234625,"43405787f37d70db973826a45b6ad29efe02cca90446402b808b71c4bf6c5004"],["sound/hearth.mp3",147637,"6c146c0838a35de0b1f8b7959aefb33598bc4edf21cafeb434a5649ce95cb286"],["sound/rain.mp3",197792,"5a79755782bde09ea72b133d6d26ebba3e526a9c0910c4a3c929afb883b5972b"],["sound/sunroom.mp3",1440331,"9067ca8042e6b8dddd3d4c8c0acd62058a253323a596724819705895cb6809a3"]],"bytes":78241146,"network":"invite-v1","upgrade":{"arrival-b03f3d7944678bbe.bin":["arrival-3cd05ace9bd8a815.bin",2772762,"3cd05ace9bd8a815503d6d8447a94fab841fa4bf35f1aead221a2f5310716780",1,["atelier/potted_plant_01.glb","atelier/carrot_cake.glb","atelier/GreenChair_01.glb","atelier/food_lime_01.glb","atelier/ceramic_vase_02.glb","atelier/wall_clock.glb"],[2921520,"4a975f74caa584360809776ed049861b3ad966c626f9c5cced5990c8d7d664b4"]]},"packs":[["arrival-716ec4c7bb85f47a.bin",3047448,"716ec4c7bb85f47a6b967112edf198cd26ec4f7332f642303f5e0ffae92b8414",0,["maps/planks.webp","maps/leather.webp","maps/velvet-n.webp","maps/plaster.webp","maps/marble-n.webp","maps/concrete.webp","maps/rattan-n.webp"]],["arrival-6a6b2179b2210765.bin",3139344,"6a6b2179b2210765fd81416a210df698757ce3e810da99166eda47b2d6655200",0,["maps/oak.webp","maps/marble.webp","maps/wool.webp","maps/velvet.webp","maps/planks-n.webp","maps/oak-n.webp","maps/plaster-n.webp","maps/slate-n.webp","maps/tiles.webp"]],["arrival-9427c0a3fba47b4e.bin",3137298,"9427c0a3fba47b4e9669bff99b4ce6157c0ddf9bd3b7b1a7eb39c9a5f22f07f9",0,["maps/linen.webp","maps/walnut.webp","maps/linen-n.webp","maps/leather-n.webp","maps/slate.webp","maps/rattan.webp","maps/walnut-n.webp","maps/wool-n.webp","maps/concrete-n.webp","maps/tiles-n.webp"]],["arrival-a2875562942f2c8c.bin",2911922,"a2875562942f2c8cb24803b426f864fd48db03396d09f723a0274d4ae5ff80f3",0,["maps/parquet.webp","maps/grass.webp","maps/brick.webp","maps/parquet-n.webp","maps/grass-n.webp","maps/brick-n.webp"]],["arrival-50bf2d63a64752b3.bin",2575547,"50bf2d63a64752b3f5707253d2062c07ff87d71a5778086b2e5eafdc5385b838",1,["atelier/modern_wooden_cabinet.glb","atelier/vintage_electric_kettle.glb","atelier/potted_plant_04.glb","atelier/side_table_01.glb"],[2768408,"8bde159fda625dca8c552732355d2aa0fab7801319db7664bb5f9322aa8155ab"]],["arrival-9ef7234eb576b308.bin",2648094,"9ef7234eb576b308797c0781b39846f6ee6c8b5e8049cb2476065a347ca182ea",1,["atelier/fancy_picture_frame_02.glb","atelier/wicker_basket_02.glb","atelier/binder_notebook.glb","atelier/hanging_picture_frame_02.glb","atelier/food_apple_01.glb"],[2765636,"fc5f8b18c6bce5bead7eaf563a4deb7a495acef804006bf71a93a6c969944fab"]],["arrival-b03f3d7944678bbe.bin",2427834,"b03f3d7944678bbefc4f187a4910dd2f9d1d0d668331bf966fee10641550d538",1,["atelier/potted_plant_01.glb","atelier/carrot_cake.glb","atelier/food_lime_01.glb","atelier/ceramic_vase_02.glb","atelier/wall_clock.glb"],[2570308,"57fc1ba15e8996c4ec7efa6360f34c68e3b830911778178cdc2e3046f29fdad6"]],["arrival-286a408c86ce4938.bin",2795777,"286a408c86ce49384c943af8630e2d527f4061d4da39d43f809edc8e9902794a",1,["atelier/pachira_aquatica_01.glb","atelier/fancy_picture_frame_01.glb","atelier/bronze_whale_statue.glb","atelier/standing_picture_frame_02.glb","atelier/pot_enamel_01.glb","atelier/modern_ceiling_lamp_01.glb"],[2896096,"c5f0e4f5d213624679db34bb8250799a7c28e069ae1857d7129c690d43e32eaf"]],["arrival-1e69783d5b39b43c.bin",2609062,"1e69783d5b39b43c16dd1f017ab101ec65757629b43163fcadb3595b5331b807",1,["atelier/potted_plant_02.glb","atelier/concrete_cat_statue.glb","atelier/mantel_clock_01.glb","atelier/wooden_cutting_board.glb","atelier/alarm_clock_01.glb","atelier/ceramic_vase_01.glb"],[2833172,"5a0c181e7d02657f4e1c841009313b96ba87fc5beaa75a54c88607c0e0f98837"]]],"repack":{"arrival-6a6b2179b2210765.bin":[["arrival-800397a919da781c.bin",0,1244040],["arrival-2e599b81556a9955.bin",1484012,455524],["arrival-2f42546546998a19.bin",1796008,407894],["arrival-2e599b81556a9955.bin",1939536,370546],["arrival-2f42546546998a19.bin",2531992,226186],["arrival-2e599b81556a9955.bin",2575382,189108],["arrival-2f42546546998a19.bin",2917570,100688],["arrival-2e599b81556a9955.bin",2923360,82826],["arrival-800397a919da781c.bin",3015456,62532]],"arrival-9427c0a3fba47b4e.bin":[["arrival-2f42546546998a19.bin",0,602088],["arrival-2f42546546998a19.bin",1202130,593878],["arrival-800397a919da781c.bin",1244040,562588],["arrival-800397a919da781c.bin",1806628,401838],["arrival-800397a919da781c.bin",2208466,289936],["arrival-2e599b81556a9955.bin",2310082,265300],["arrival-800397a919da781c.bin",2732822,176668],["arrival-2e599b81556a9955.bin",2764490,158870],["arrival-2e599b81556a9955.bin",3006186,68730],["arrival-2f42546546998a19.bin",3018258,17402]],"arrival-a2875562942f2c8c.bin":[["arrival-2e599b81556a9955.bin",0,1484012],["arrival-2f42546546998a19.bin",602088,600042],["arrival-2f42546546998a19.bin",2203902,328090],["arrival-800397a919da781c.bin",2498402,234420],["arrival-2f42546546998a19.bin",2758178,159392],["arrival-800397a919da781c.bin",2909490,105966]]},"cache":"qingchuang-pad-ce33718c45bc137321"};(function(){
  const el=document.getElementById('loader')
  const label=el.querySelector('p'),bar=el.querySelector('progress')
  let done=false,retries=0,loaded=0
- const packs=window.__POCKET__.packs
+ const packs=window.__POCKET__.packs||[]
  // Keep bandwidth for the engine, so it can assemble the actual home
  // and compile shaders while the remaining seven packs are in flight.
  const first=packs.filter(b=>b[4][0].startsWith('maps/')).slice(0,2)
@@ -1566,7 +2020,7 @@ canvas.paint-here{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
  const heartbeat=setInterval(hint,850)
  const start=()=>{
   const script=document.createElement('script')
-  script.src='./house-179888f1d641.js'+(retries?'?retry='+retries:'')
+  script.src='./house-bf24e6dc6ede.js'+(retries?'?retry='+retries:'')
   script.fetchPriority='high'
   script.id='room-script'
   script.onload=()=>{done=true;clearTimeout(slow);clearInterval(heartbeat);fallback?.remove()}
@@ -1581,19 +2035,42 @@ canvas.paint-here{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
  start()
  window.__EARLY_HOME__=(async()=>{
   if(!window.crypto?.subtle)return false
-  if(navigator.serviceWorker?.controller){
-   try{if(await caches.match('./__complete__',{cacheName:window.__POCKET__.cache}))return true}catch{}
+  const savedInstallation=async function savedInstallation(cache,early){
+ const wait=async(read,ms)=>{
+  let timer
+  const expiry=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('storage timeout')),ms)})
+  try{return !!await Promise.race([read(),expiry])}finally{clearTimeout(timer)}
+ }
+ if(early){
+  try{return await wait(()=>early,1750)}
+  catch{
+   // An older or interrupted inline check may still resolve. Claim the
+   // empty queue now so the late callback won't start another set of packs.
+   window.__PENDING_MAPS__??=new Map()
+   return false
   }
+ }
+ if(!navigator.serviceWorker?.controller)return false
+ try{return await wait(()=>caches.match('./__complete__',{cacheName:cache}),850)}
+ catch{
+  // Some implementations keep individual stores accessible when the
+  // CacheStorage-wide lookup rejects. A *miss* never takes this extra path.
+  try{return await wait(async()=>(await caches.open(cache)).match('./__complete__'),550)}
+  catch{return false}
+ }
+}
+  if(await savedInstallation(window.__POCKET__.cache))return true
+  if(window.__PENDING_MAPS__)return false
   const early=window.__PENDING_MAPS__=new Map()
   const fetchBatch=async function fetchBatch(name,len,progress,digest,onlySaved=false){
  const q=globalThis.__SUNROOM_JOBS__??={active:0,queue:[],verified:new Set(),writing:[],started:performance.now(),limit:4}
  const url=new URL('./'+name,location.href).href
  const key='sunroom-packs-v1'
- const ok=async data=>{
-  if(data.length!==len)return false
-  if(!digest)return true
+ const ok=async (data,size=len,hash=digest)=>{
+  if(data.length!==size)return false
+  if(!hash)return true
   const bytes=await crypto.subtle.digest('SHA-256',data)
-  return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')===digest
+  return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')===hash
  }
  // Storage implementations can discard script-managed response caches on
  // ordinary navigation. Prefer a standalone database for these immutable
@@ -1614,7 +2091,11 @@ canvas.paint-here{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
     })()
     const base=new URL('./',location.href).href
     const wanted=new Set((window.__POCKET__?.packs||[]).map(b=>new URL('./'+b[0],base).href))
-    const old=url=>url.startsWith(base)&&/^arrival-[0-9a-f]{16}\.bin(?:\.partial)?$/.test(url.slice(base.length))&&!wanted.has(url.replace(/\.partial$/,''))
+    const repack=window.__POCKET__?.repack||{}
+    const fromOld=new Set(Object.values(repack).flat().map(([name])=>new URL('./'+name,base).href))
+    for(const [name]of Object.values(window.__POCKET__?.upgrade||{}))fromOld.add(new URL('./'+name,base).href)
+    const pieces=new Set((window.__POCKET__?.files||[]).filter(([f])=>f.startsWith('atelier/')).map(([,n,sha])=>'piece-'+sha+'.bin'))
+    const old=url=>url.startsWith(base)&&(/^piece-[a-f0-9]{64}\.bin$/.test(url.slice(base.length))?!pieces.has(url.slice(base.length)):!fromOld.has(url)&&/^arrival-[0-9a-f]{16}\.bin(?:\.partial)?$/.test(url.slice(base.length))&&!wanted.has(url.replace(/\.partial$/,'')))
     let db,legacy
     const oldCache=(async()=>{
      try{if(await limited(caches.has(key),400))legacy=await limited(caches.open(key))}catch{}
@@ -1644,7 +2125,9 @@ canvas.paint-here{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
      const op=t.objectStore('packs')[method](...args)
      t.oncomplete=()=>yes(op.result)
      t.onabort=t.onerror=()=>no(Error('asset store'))
-    }),4300)
+    // Writes run off the critical path. Uploading a high-resolution room
+    // in WebKit may delay the completion callback well beyond a read slot.
+    }),method==='put'?13000:4300)
     q.store='idb'
     setTimeout(async()=>{try{for(const u of await tx('getAllKeys'))if(old(u))tx('delete',u).catch(()=>{})}catch{}},4500)
     const drop=async u=>{if(legacy)try{await limited(legacy.delete(u))}catch{}}
@@ -1666,18 +2149,61 @@ canvas.paint-here{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
     }
    })().catch(()=>null)
   }
-  return q.disk
+  const writer=await q.disk
+  if(writer)q.writer=writer
+  return writer
+ }
+ // Limit the entire online lookup, including legacy and partial data.
+ // A hung database must not cost a full timeout per archive in sequence.
+ // Keep the built-in, longer device deadlines for a genuine offline load.
+ const until=performance.now()+1650
+ const lookup=q.readSlot??=async (run,end=performance.now()+1650)=>{
+  if(globalThis.navigator?.onLine===false)return run()
+  const now=performance.now()
+  if(q.storeRetry>now||end<=now)throw Error('storage busy')
+  let timer
+  const slow=new Promise((_,reject)=>{
+   timer=setTimeout(()=>{q.storeRetry=performance.now()+15500;reject(Error('storage busy'))},end-now)
+  })
+  try{return await Promise.race([slow,run()])}finally{clearTimeout(timer)}
  }
  let c,partial
  const part=url+'.partial'
  try{
-  c=await pool()
-  const a=await c?.get(url)
+  c=await lookup(pool,until)
+  const a=await lookup(()=>c?.get(url),until)
   if(a){
    if(await ok(a)){q.verified.add(name);q.local=(q.local||0)+1;progress?.(len);return a}
-   await c.delete(url)
-  }else if(!onlySaved&&c&&digest){
-   const saved=await c.get(part)
+   // If a compressed transport failed, the per-file retry can leave an
+   // uncompressed, fully validated copy under the same immutable key.
+   const raw=window.__POCKET__?.packs?.find(v=>v[0]===name)?.[5]
+   if(raw&&await ok(a,...raw)){
+    ;(q.rawHits??=new WeakSet()).add(a)
+    q.verified.add(name);q.local=(q.local||0)+1;progress?.(len);return a
+   }
+   await lookup(()=>c.delete(url),until)
+  }
+  if(c&&digest&&window.__POCKET__?.repack?.[name]){
+   const plan=window.__POCKET__.repack[name]
+   const pieces=new Map()
+   for(const [p]of plan)if(!pieces.has(p))pieces.set(p,lookup(()=>c.get(new URL('./'+p,location.href).href),until))
+   const cached=await Promise.all(pieces.values())
+   if(cached.every(x=>x?.byteLength)){
+    const saved=new Uint8Array(len)
+    let offset=0
+    for(const [p,start,n]of plan){
+     const prior=await pieces.get(p)
+     saved.set(prior.subarray(start,start+n),offset);offset+=n
+    }
+    if(offset===len&&await ok(saved)){
+     q.verified.add(name);q.local=(q.local||0)+1;progress?.(len)
+     if(q.useDisk)q.writing.push(c.put(url,saved).catch(()=>{q.failedWrite=true}))
+     return saved
+    }
+   }
+  }
+  if(!onlySaved&&c&&digest){
+   const saved=await lookup(()=>c.get(part),until)
    if(saved&&saved.length>0&&saved.length<len)partial=saved
   }
  }catch{}
@@ -1769,7 +2295,11 @@ canvas.paint-here{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
        q.limit=5;if(q.queue.length){q.active++;q.queue.shift()()}
       }
       q.verified.add(name)
-      if(c&&q.useDisk)q.writing.push(c.put(url,buffer).then(()=>checkpoint?c.delete(part):undefined).catch(()=>{q.failedWrite=true}))
+      // Under WebKit the first GPU upload can delay an IDB read callback.
+      // The read cooldown protects playback, but a previously opened store
+      // can still save this verified late packet. Never wait for it here.
+      const to=c||q.writer
+      if(to&&q.useDisk&&!q.complete)q.writing.push(to.put(url,buffer).then(()=>checkpoint?to.delete(part):undefined).catch(()=>{q.failedWrite=true}))
      }
      return buffer
     }
