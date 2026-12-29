@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f2e9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' wss://itty.ws; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>晴窗小屋 · 连接检查</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f2e9;color:#1e4336;margin:0;font:16px/1.55 system-ui,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left))}
+header,main,footer{max-width:900px;margin:auto}header,footer,dt,dd,.brand,.actions,button,.go{display:flex;align-items:center}header,footer,.actions{justify-content:space-between}
+header{border-bottom:1px solid #d2d6c8;padding:14px 0;margin-bottom:clamp(24px,8vh,100px)}
+h1,.brand{font-family:'Songti SC','SimSun',serif;font-weight:600}.brand{gap:9px;font-size:21px;letter-spacing:.07em}.brand svg{width:31px;height:31px}
+svg{display:block}button,a,input{font:inherit;color:inherit;touch-action:manipulation}a,button{text-underline-offset:4px;cursor:pointer}button{border:0;background:none;gap:5px;padding:0;min-height:44px;font-size:14px}button svg{width:17px}button:disabled{color:#62776d;cursor:progress}button:enabled:hover,a:hover{color:#855923}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #be8530;outline-offset:3px}
+main{display:grid;grid-template-columns:41% 59%;background:#fffdf8;overflow:hidden;border-radius:22px;box-shadow:0 16px 50px #563b1910}
+aside{background:linear-gradient(160deg,#355e4c,#163c32);display:grid;place-items:center;padding:6%}aside svg{max-width:100%;width:100%}
+article{padding:clamp(26px,4.3vw,48px);min-width:0}h1{font-size:clamp(30px,3.2vw,40px);line-height:1.3;margin:0;letter-spacing:.04em}
+p{margin:0;color:#58685d}#summary{margin-top:11px;min-height:3.2em;line-height:1.6;font-size:15px}#summary[data-warn]{color:#87401b}
+dl{margin:14px 0 22px}dl div{display:grid;grid-template-columns:auto 1fr;gap:6px;min-height:57px;border-bottom:1px solid #e4e3d8}dt{gap:12px;font-weight:550}dt svg{width:20px;stroke:#456757;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+dd{justify-content:flex-end;gap:7px;font-size:14px;margin:0;color:#7c581e;text-align:right;font-variant-numeric:tabular-nums}
+dd:before{flex-shrink:0;content:'';height:8px;width:8px;border-radius:50%;background:#daac50}
+dd[data-state=ok]{color:#246447}dd[data-state=ok]:before{background:#438962}
+dd[data-state=fail]{color:#9b3922}dd[data-state=fail]:before{background:#ca5832}
+.go{background:#1a4939;color:#fffdf5;font-size:17px;gap:12px;justify-content:center;font-weight:600;text-decoration:none;border-radius:11px;min-height:53px;padding:9px}
+.go:hover{background:#2b604c;color:white}.go svg{width:21px;color:#ffe0a2}.actions{font-size:14px;gap:8px 12px;flex-wrap:wrap;margin-top:6px}.actions a{display:flex;align-items:center;min-height:44px}
+#guide{font-size:14px;background:#fbf1d9;color:#664b25;border-radius:9px;padding:10px 14px;margin-top:8px}#guide:empty{display:none}input{width:100%;margin-top:12px;padding:8px;border:1px solid #c8cbb9;border-radius:6px;background:#fffefa;min-height:43px}footer{gap:10px;font-size:13px;line-height:1.65;color:#5b675c;padding:17px 3px 22px}#badge{flex-shrink:0;color:#7d5b1d}
+[hidden]{display:none!important}
+@media(max-width:700px){header,main,footer{max-width:474px}header{padding:6px 0;margin-bottom:14px}main{display:block;border-radius:17px}aside{height:126px;padding:6px}aside svg{width:auto;height:114px}article{padding:22px}h1{font-size:28px}#summary{margin-top:7px}dl{margin:7px 0 18px}dl div{min-height:49px}dt{font-size:15px;gap:8px}.go{min-height:49px}footer{font-size:12px;padding-top:12px}}
+@media(max-width:360px){body{padding-inline:10px}article{padding:15px}header{margin-bottom:9px}aside{height:83px}aside svg{height:71px}h1{font-size:25px}#summary{font-size:14px}dd,.actions,.actions button{font-size:13px}dt{font-size:14px}dl div{min-height:44px}dl{margin:4px 0 13px}}
+@media(orientation:landscape) and (max-height:530px){header,main,footer{max-width:810px}header{margin-bottom:8px;padding-block:0}main{display:grid;grid-template-columns:35% 65%}aside{height:auto}aside svg{width:95%;height:auto}article{padding:10px 20px}h1{font-size:25px}#summary{margin-top:4px;font-size:14px}dt{font-size:14px;gap:8px}dt svg{width:18px}dl{margin:0 0 9px}dl div{min-height:36px}.go{min-height:44px}.actions{margin-top:0}footer{padding-top:8px}}
+@media(prefers-reduced-motion:no-preference){dd:not([data-state]):before{animation:glow 1.4s ease-in-out infinite alternate}@keyframes glow{to{opacity:.5;box-shadow:0 0 0 4px #e7bb6236}}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#204f3f"/><circle cx="26" cy="10" r="3.5" fill="#ffd17e"/><path d="m6.5 17 11.5-9 11.5 9M10 18v10h16V18M15 17h6v7h-6zm3 0v7m-3-3.5h6" stroke="#fff1d5" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+晴窗小屋</div>
+<button id="retry" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.7 8a7 7 0 1 0-.1 4m.4-9v5h-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>重新检测</button>
+</header>
+<main>
+<aside aria-hidden="true">
+<svg viewBox="0 0 334 346" fill="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#84b4ac"/><stop offset=".56" stop-color="#ffdfa0"/><stop offset="1" stop-color="#d98f53"/></linearGradient>
+<clipPath id="arch"><path d="M47 283V142a120 120 0 1 1 240 0v141Z"/></clipPath>
+</defs>
+<g clip-path="url(#arch)">
+<path fill="url(#sky)" d="M28 9h280v290H28z"/>
+<circle cx="221" cy="111" r="32" fill="#fff1b9"/>
+<path d="M32 176q56-49 106-24t89 3 73 0v143H32z" fill="#bd9b71"/>
+<path d="M30 203q66-63 126-17t142-12v121H30Z" fill="#889071"/>
+<path d="M12 241q64-49 108-29t95-2 88-17v103H12Z" fill="#586f54"/>
+<path d="M54 221q74 4 137 30t126-14v62H36Z" fill="#385745"/>
+<path d="m184 218 37-24 37 24v39h-74Z" fill="#ffdb97"/>
+<path d="M184 217h-14l50-34 51 34h-16l-35-23Z" fill="#814c37"/>
+<path fill="#653f2c" d="M196 226h12v28h-12zm28-3h19v16h-19z"/><path d="M233 224v15m-9-8h19" stroke="#ffdf8e" stroke-width="2"/>
+<path d="M255 203v-19h-10v11" fill="#774331"/><path d="M250 178q-6-7-1-12t-3-17" stroke="#fff1d0" stroke-width="2" stroke-linecap="round"/>
+<path d="M12 260q50 30 177-2t129-20v63H12Z" fill="#284b3d"/>
+<path d="M94 89q7-2 11 5 4-8 12-6m-1-16q6-2 9 4 3-6 9-4" stroke="#486450" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M167 9v282M34 105h126m14 0h10m75 0h44M34 276h268" stroke="#254d3d" stroke-width="7"/>
+<path d="M34 105h270" stroke="#254d3d" stroke-width="6"/>
+</g>
+<path d="M40 285V142a127 127 0 1 1 254 0v143M18 286h298m-281 9h264" stroke="#ebcc95" stroke-linecap="round" stroke-width="2"/>
+<path d="M196 283q4-43 31-46l12-21 13 14 13-13 2 36q8 8 8 30Z" fill="#f0bb77"/>
+<path d="M198 277q-12 20-31 16c-17-3-25 2-21 19" stroke="#f0bb77" stroke-linecap="round" stroke-width="9"/>
+<path d="m234 265 7 10m3-17 7 10m7-16 5 4" stroke="#a96d48" stroke-width="4" stroke-linecap="round"/>
+<path d="M102 267q12-60-21-106m23 95q11-56 41-77m-48 43q-16-26-42-27" stroke="#1c422e" stroke-width="4"/>
+<path d="M92 195q-48-29-26-63 34 15 26 63Zm26 22q-9-48 40-54-9 42-40 54Zm-24 4q-45 11-59-27 36-14 59 27Zm3 23q6-28-34-17 7 17 34 17Z" fill="#2a5844"/>
+<path d="M74 244h57l-7 39H81Z" fill="#bf7852"/><path d="M70 244h65" stroke="#eeb16c" stroke-linecap="round" stroke-width="7"/>
+<path d="M128 329h22m33 0h23" stroke="#82a08b"/><path d="m167 321 3 5 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#fbdb91"/>
+</svg></aside>
+<article>
+<h1>进屋前，检查连接</h1>
+<p id="summary" role="status">只下载一张小图标，检测时也能进入游戏。</p>
+<dl aria-label="检查结果">
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v4h16v-4M12 3v12m-4-4 4 4 4-4"/></svg>网站下载</dt><dd id="site">检测中</dd></div>
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm9 5-9 5-9-5m9 5v10"/></svg>3D 画面</dt><dd id="gl">检测中</dd></div>
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10.5 10.5 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1"/></svg>联机服务</dt><dd id="room">检测中</dd></div>
+</dl>
+<a class="go" id="launch" href="./">进入游戏<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="actions"><button id="copy">复制游戏链接</button><a id="pack" href="./carry.html">已有 ZIP，导入游戏包</a></div>
+<p id="guide" role="status"></p>
+<input id="manual" aria-label="长按复制游戏链接" readonly hidden>
+<noscript>请在浏览器允许使用 JavaScript 后再打开游戏。</noscript>
+</article></main>
+<footer><span>只测当前网络与浏览器，未检查房主或房间。</span><span id="badge" hidden>已带上邀请</span></footer>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const wechat=/MicroMessenger/i.test(navigator.userAgent)
+const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)
+const external=wechat||apple&&!/Safari/i.test(navigator.userAgent)
+const where=apple?'Safari':'系统浏览器'
+function links(){
+ const fragment=/^#room=[2-9A-HJ-NP-Z]{8}$/.test(location.hash)?location.hash:''
+ el('launch').href='./'+fragment
+ el('pack').href='./carry.html'+fragment
+ el('badge').hidden=!fragment
+ el('copy').textContent=fragment?'复制邀请链接':'复制游戏链接'
+ el('manual').hidden=true;el('manual').value=''
+ el('guide').textContent=external?'请复制上方链接，粘贴到 '+where+' 的地址栏打开。':apple?'建议用 Safari 普通标签页，方便保留本机存档。':''
+}
+links()
+addEventListener('hashchange',links)
+el('copy').onclick=async()=>{
+ const address=el('launch').href
+ try{
+  await navigator.clipboard.writeText(address)
+  el('guide').textContent=external?'已复制。请打开 '+where+'，在地址栏粘贴。':'链接已复制。'
+  el('manual').hidden=true
+ }catch{
+  const input=el('manual')
+  input.value=address;input.hidden=false;input.focus();input.select();input.setSelectionRange(0,address.length)
+  el('guide').textContent=external?'长按下方网址复制，再粘贴到 '+where+'。':'请手动复制下方网址。'
+ }
+}
+const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+const active=new Set()
+let batch=0
+function webgl(){
+ try{
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=2
+  const gl=canvas.getContext('webgl2',{antialias:false,depth:false})
+  if(!gl)return false
+  gl.clear(gl.COLOR_BUFFER_BIT)
+  const ok=!gl.isContextLost()&&gl.getError()===gl.NO_ERROR
+  gl.getExtension('WEBGL_lose_context')?.loseContext()
+  return ok
+ }catch{return false}
+}
+async function website(signal){
+ try{
+  // Distinct URL so an offline game cache cannot pass the network check.
+  const res=await fetch('./home-180.png?check='+random(),{mode:'same-origin',cache:'no-store',redirect:'error',credentials:'omit',signal})
+  if(res.status!==200||!/^image\/png\b/i.test(res.headers.get('content-type')||''))return false
+  const file=new Uint8Array(await res.arrayBuffer())
+  const png=[137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,0,180,0,0,0,180]
+  return file.length>1024&&file.length<32768&&png.every((v,i)=>file[i]===v)&&[73,69,78,68,174,66,96,130].every((v,i)=>file[file.length-8+i]===v)
+ }catch{return false}
+}
+function relay(signal){
+ return new Promise(resolve=>{
+  // Never use a real room, even if this page was opened from an invitation.
+  const token=random()
+  const ws=new WebSocket('wss://itty.ws/c/qc-check-'+random()+'?echo=true')
+  let self,done=false
+  const finish=ok=>{
+   if(done)return
+   done=true
+   ws.onmessage=ws.onclose=ws.onerror=null
+   try{ws.close()}catch{}
+   resolve(ok)
+  }
+  signal.addEventListener('abort',()=>finish(false),{once:true})
+  ws.onclose=ws.onerror=()=>finish(false)
+  ws.onmessage=e=>{
+   if(typeof e.data!=='string'||e.data.length>2048)return
+   try{
+    const msg=JSON.parse(e.data)
+    if(!self&&msg.type==='join'&&msg.self===true&&msg.uid){
+     self=msg.uid
+     ws.send(JSON.stringify({pulse:token}))
+    }else if(self&&self===msg.uid&&msg.message?.pulse===token)finish(true)
+   }catch{finish(false)}
+  }
+ })
+}
+function row(id,ok,text){
+ const target=el(id)
+ if(ok==null)delete target.dataset.state
+ else target.dataset.state=ok?'ok':'fail'
+ target.textContent=text
+ return ok
+}
+async function test(id,measure,run){
+ const start=performance.now()
+ for(let attempt=0;attempt<2;attempt++){
+  if(run!==batch)return false
+  let timer,ok=false
+  const ctrl=new AbortController()
+  active.add(ctrl)
+  try{
+   ok=await Promise.race([measure(ctrl.signal),new Promise(resolve=>{timer=setTimeout(()=>resolve(false),7800)})])
+  }catch{}finally{clearTimeout(timer);active.delete(ctrl);ctrl.abort()}
+  if(run!==batch)return false
+  if(ok){
+   const ms=performance.now()-start
+   const duration=ms>=1000?(ms/1000).toFixed(1)+' 秒':Math.max(1,Math.round(ms))+' 毫秒'
+   return row(id,true,(id==='site'?'已下载':'已回应')+' · '+duration)
+  }
+  if(attempt===0){
+   row(id,null,'正在重试')
+   await new Promise(ok=>setTimeout(ok,440))
+  }
+ }
+ if(run===batch)row(id,false,id==='site'?'下载失败':'未收到回应')
+ return false
+}
+async function run(){
+ const serial=++batch
+ el('retry').disabled=true
+ const note=el('summary')
+ delete note.dataset.warn
+ note.textContent='只下载一张小图标，检测时也能进入游戏。'
+ for(const item of ['site','room','gl'])row(item,null,'检测中')
+ const support=webgl()
+ row('gl',support,support?'支持 WebGL 2':'无法启动')
+ const safe=window.isSecureContext&&window.crypto?.subtle&&window.WebSocket
+ const [site,live]=await Promise.all([test('site',website,serial),safe?test('room',relay,serial):row('room',false,'浏览器不支持')])
+ if(serial!==batch)return
+ el('retry').disabled=false
+ const ok=site&&support&&live
+ if(!ok)note.dataset.warn=''
+ note.textContent=!support?'浏览器无法启动 3D。请关闭其他标签再试，或换用'+(apple?' Safari。':'支持 WebGL 2 的浏览器。')
+  :!safe?'请用 '+(apple?'Safari':'浏览器')+' 打开游戏的 HTTPS 网址，再检测联机。'
+  :!site&&!live?'暂时连不上网站和联机服务。请换个网络再试。'
+  :!site?'网站下载失败。请切换网络，已保存的游戏也可直接试着打开。'
+  :!live?'联机服务暂时没有回应。可先单人装修，换个网络后再测。'
+  :'三项检查通过。联机时，房主请让游戏保持在前台。'
+}
+el('retry').onclick=run
+addEventListener('pagehide',()=>{batch++;for(const job of active)job.abort()})
+addEventListener('pageshow',event=>{if(event.persisted)run()})
+run()
+</script>
+</body>
+</html>
