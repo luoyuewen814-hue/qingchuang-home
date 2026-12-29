@@ -85,7 +85,7 @@ async function hasWorker(){
  const ch=new MessageChannel()
  try{
   const reply=new Promise(ok=>ch.port1.onmessage=e=>ok(e.data===plan.edition))
-  control.postMessage({type:'edition'},[ch.port2])
+  control.postMessage({type:'import-v1'},[ch.port2])
   return await within(reply,1600)
  }catch{return false}
  finally{ch.port1.close()}
@@ -109,9 +109,49 @@ function finished(){
  status('想和朋友一起玩，进屋后点右上角双人图标，再使用邀请链接或房间码。')
  launch.focus()
 }
+// Some browser profiles forget CacheStorage responses soon after the last
+// page closes, even though IndexedDB and the active worker survive. On a
+// browser without a storage durability API keep a recovery copy of verified
+// public bytes only. No archive paths, metadata or save data are copied.
+async function reserve(){
+ if(typeof indexedDB==='undefined'||navigator.storage?.persisted)return null
+ try{
+  const db=await within(new Promise((ok,no)=>{
+   const req=indexedDB.open('sunroom-import-v1:'+root.pathname,1)
+   req.onupgradeneeded=()=>req.result.createObjectStore('files')
+   req.onsuccess=()=>ok(req.result)
+   req.onerror=req.onblocked=()=>no(new Error('reserve'))
+  }),1800)
+  db.onversionchange=()=>db.close()
+  let active=true
+  const write=async submit=>{
+   if(!active)return
+   try{
+    await within(new Promise((ok,no)=>{
+     const tx=db.transaction('files','readwrite')
+     tx.oncomplete=ok
+     tx.onabort=tx.onerror=()=>no(new Error('reserve'))
+     submit(tx.objectStore('files'))
+    }),3200)
+   }catch{active=false;db.close()}
+  }
+  return {
+   save:(digest,bytes)=>write(store=>store.put(bytes,digest)),
+   finish:()=>write(store=>{
+    const keep=new Set(plan.rows.map(row=>row[3]))
+    keep.add('edition')
+    store.put(plan.edition,'edition')
+    const request=store.getAllKeys()
+    request.onsuccess=()=>{for(const k of request.result)if(!keep.has(k))store.delete(k)}
+   }),
+   close:()=>db.close()
+  }
+ }catch{return null}
+}
 let verified=false,busy=false
 async function loadBundle(zip){
  if(busy)return
+ let backup
  busy=true;button.disabled=true
  status('正在本机核对文件。请保留当前页面。')
  try{
@@ -122,13 +162,18 @@ async function loadBundle(zip){
    if(!current.ok||!(await within(current.text())).includes('const CACHE="'+plan.edition+'",FILES='))throw new Error('edition')
   }
   if(verified&&!await complete()){verified=false;throw new Error('missing')}
-  const cache=await within(caches.open(plan.edition))
+  let cache=await within(caches.open(plan.edition))
   if(!verified&&zip){
    if(zip.size!==plan.size)throw new Error('file')
+   if(!navigator.storage?.persisted&&!(await within(cache.keys())).length){
+    await within(caches.delete(plan.edition))
+    cache=await within(caches.open(plan.edition))
+   }
    // Never read paths, sizes or code from an archive directory. All offsets,
    // keys, MIME types and expected source digests come from this release.
    meter.hidden=false;meter.value=0
    const rows=plan.rows
+   backup=await reserve()
    let i=0
    for(const [name,at,len,digest] of rows){
     const bytes=await within(zip.slice(at,at+len).arrayBuffer(),40000)
@@ -137,7 +182,7 @@ async function loadBundle(zip){
     const type=types[name.split('.').pop()]
     if(!type)throw new Error('file')
     const href=new URL(name,root).href
-    await within(cache.put(href,new Response(bytes,{headers:{'content-type':type}})),24000)
+    await Promise.all([within(cache.put(href,new Response(bytes,{headers:{'content-type':type}})),24000),backup?.save(digest,bytes)])
     i++
     if(i%5===0||i===rows.length||i===1){
      el('size').textContent='正在核对并保存　'+i+' / '+rows.length
@@ -155,6 +200,7 @@ async function loadBundle(zip){
   await connect()
   if(!await complete()){verified=false;throw new Error('missing')}
   if(!await hasWorker())throw new Error('edition')
+  await backup?.finish()
   finished()
  }catch(e){
   el('size').textContent=verified?'游戏包已核对，可再次连接':(plan.size/1e6).toFixed(1)+' MB　·　请保留原始 ZIP'
@@ -166,8 +212,9 @@ async function loadBundle(zip){
   else if(e.message==='edition')status('网站已有其他版本，请联网刷新本页后再试。',true)
   else if(verified)status('文件已保留。联网后点「重新连接」，不必再选择文件。',true)
   else status('未能保存。请用 Safari 或 Chrome 的普通窗口重试。',true)
- }finally{button.disabled=false;busy=false;field.value=''}
+ }finally{backup?.close();button.disabled=false;busy=false;field.value=''}
 }
+if(!navigator.storage?.persisted&&globalThis.indexedDB)status('仅在本机读取，不会上传或覆盖存档。含恢复副本最多占用 '+Math.ceil(plan.size*2/1e6)+' MB。')
 button.onclick=()=>{if(verified)loadBundle();else field.click()}
 field.onchange=()=>{if(field.files?.[0])loadBundle(field.files[0])}
 if(!isSecureContext||!window.crypto?.subtle||!window.caches||!navigator.serviceWorker){

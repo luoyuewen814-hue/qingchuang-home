@@ -29,7 +29,7 @@ async function verified(res,size,digest){
  return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')===digest
 }
 self.addEventListener('message',event=>{
- if(event.data?.type==='edition'&&event.ports[0])event.ports[0].postMessage(CACHE)
+ if((event.data?.type==='edition'||event.data?.type==='import-v1')&&event.ports[0])event.ports[0].postMessage(CACHE)
 })
 // Filter transient gateway failures here, before a client sees a failed
 // graphic or a browser abandons an otherwise valid background update.
@@ -146,6 +146,63 @@ async function superseded(){
   if(await cacheOp(()=>caches.match(key,{cacheName:name})))await cacheOp(()=>caches.delete(name))
  }
 }
+// Recover an explicitly imported game if this profile released all cached
+// responses on tab close. No database is created by visiting the game.
+// Check this release's manifest again before reconstructing a response.
+let recovering
+async function recoverImported(){
+ if(typeof indexedDB==='undefined'||self.navigator.storage?.persisted)return null
+ let db
+ try{
+  if(!await cacheOp(()=>caches.has(CACHE),700))return null
+  db=await cacheOp(()=>new Promise((ok,no)=>{
+   const req=indexedDB.open('sunroom-import-v1:'+root.pathname,1)
+   req.onupgradeneeded=()=>req.transaction.abort()
+   req.onerror=req.onblocked=()=>no(new Error('no import'))
+   req.onsuccess=()=>ok(req.result)
+  }),950)
+  db.onversionchange=()=>db.close()
+  const read=k=>cacheOp(()=>new Promise((ok,no)=>{
+   const req=db.transaction('files').objectStore('files').get(k)
+   req.onsuccess=()=>ok(req.result)
+   req.onerror=()=>no(req.error)
+  }),2400)
+  if(await read('edition')!==CACHE)return null
+  let dest=await cacheOp(()=>caches.open(CACHE))
+  // Re-open empty containers reported after eviction. A stale WebKit
+  // handle can silently acknowledge puts without retaining any entries.
+  if(!(await cacheOp(()=>dest.keys())).length){
+   await cacheOp(()=>caches.delete(CACHE))
+   dest=await cacheOp(()=>caches.open(CACHE))
+  }
+  const types={js:'application/javascript;charset=utf-8',webp:'image/webp',mp3:'audio/mpeg',png:'image/png',jpg:'image/jpeg',glb:'model/gltf-binary',txt:'text/plain;charset=utf-8',webmanifest:'application/manifest+json'}
+  const queue=FILES.slice()
+  const write=async()=>{
+   while(queue.length){
+    const [name,n,hash]=queue.shift()
+    const data=await read(hash)
+    const type=types[name.split('.').pop()]
+    if(!type||data?.byteLength!==n)throw Error('missing import')
+    const digest=await crypto.subtle.digest('SHA-256',data)
+    if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!==hash)throw Error('damaged import')
+    const href=new URL(name,root).href
+    await cacheOp(()=>dest.put(href,new Response(data,{headers:{'content-type':type}})))
+   }
+  }
+  await Promise.all(Array.from({length:4},write))
+  const have=new Set((await cacheOp(()=>dest.keys())).map(q=>q.url))
+  if(![...urls].every(u=>have.has(u)))return null
+  await cacheOp(()=>dest.put(key,new Response(CACHE,{headers:{'content-type':'text/plain'}})))
+  return await cacheOp(()=>dest.match(key))
+ }catch{return null}
+ finally{db?.close()}
+}
+async function installed(){
+ const hit=await localFile(CACHE,key)
+ if(hit)return hit
+ if(!recovering)recovering=cacheOp(recoverImported,23000).catch(()=>null).finally(()=>{recovering=null})
+ return recovering
+}
 async function home(req,complete){
  // The current worker embeds the exact HTML corresponding to its cached
  // client. The browser checks for a new worker in parallel with navigation.
@@ -170,7 +227,7 @@ self.addEventListener('fetch',e=>{
  const url=new URL(req.url)
  if(url.origin!==root.origin)return
  if(req.mode==='navigate'&&(url.pathname===root.pathname||url.pathname===root.pathname+'index.html')){
-  const complete=localFile(CACHE,key)
+  const complete=installed()
   e.respondWith(home(req,complete))
   e.waitUntil(complete.then(hit=>hit&&superseded()).catch(()=>{}))
  }else if(urls.has(url.href))e.respondWith(asset(req,url))
