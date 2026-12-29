@@ -80,7 +80,9 @@ async function install(){
   const c=await cacheOp(()=>caches.open(name))
   if(await cacheOp(()=>c.match(key))){previous=c;break}
  }
- if(!previous){
+ // A verified local import may already include the complete current build.
+ // Do not refetch the 3D engine during the first activation in this case.
+ if(!previous&&!await localFile(CACHE,key)){
   try{
    const response=await fetch(moduleURL,{cache:'force-cache',redirect:'error'})
    if(await verified(response,size,digest)){
